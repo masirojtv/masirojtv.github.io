@@ -2542,7 +2542,7 @@ function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$("stage").sty
 addEventListener("resize",fit);fit();
 
 /* clock */
-function tick(){const d=new Date();$("time").textContent=d.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"});$("date").textContent=d.toLocaleDateString(T("loc"),{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function tick(){const d=new Date();$("time").textContent=d.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Zurich"});$("date").textContent=d.toLocaleDateString(T("loc"),{timeZone:"Europe/Zurich",weekday:"long",day:"numeric",month:"long",year:"numeric"})}
 setInterval(tick,1000);tick();
 
 /* video storage (IndexedDB) */
@@ -2678,7 +2678,7 @@ function renderSBB(){
   const now=Date.now(),rows=sbbData.list.filter(d=>d.ts+d.delay*60000>now-30000).slice(0,3);
   if(!rows.length){el.style.display="none";return}
   el.style.display="block";
-  el.innerHTML=`<div class="h"><b>SBB</b>${esc(T("trains"))} ${esc(sbbData.name)}</div>`+rows.map(d=>`<div class="r"><span>${new Date(d.ts).toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"})}${d.delay?`<span class="dl">+${d.delay}'</span>`:""}</span><span class="ln">${esc(d.line)}</span><span class="to">${esc(d.to)}</span><span class="pl">${d.pl?esc(T("pl"))+" "+esc(d.pl):""}</span></div>`).join("");
+  el.innerHTML=`<div class="h"><b>SBB</b>${esc(T("trains"))} ${esc(sbbData.name)}</div>`+rows.map(d=>`<div class="r"><span>${new Date(d.ts).toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Zurich"})}${d.delay?`<span class="dl">+${d.delay}'</span>`:""}</span><span class="ln">${esc(d.line)}</span><span class="to">${esc(d.to)}</span><span class="pl">${d.pl?esc(T("pl"))+" "+esc(d.pl):""}</span></div>`).join("");
 }
 setInterval(renderSBB,30000);
 
