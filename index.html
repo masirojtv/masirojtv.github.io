@@ -2631,8 +2631,8 @@ function setLang(l,instant){
     $("slogan").textContent=(tr&&tr.slogan)||cfg.slogan;
     const sl=$("cslides").children;
     (cfg.camps||[]).forEach((c,i)=>{const s=sl[i];if(!s)return;const t=(tr&&tr.camps&&tr.camps[i])||c;
-      const tg=s.querySelector(".tg"),h=s.querySelector("h2"),p=s.querySelector("p");
-      if(tg)tg.textContent=t[0]||c[0];if(h)h.textContent=t[1]||c[1];if(p)p.textContent=t[2]||c[2]});
+      const tg=s.querySelector(".tg"),h=s.querySelector("h2"),p=s.querySelector("p"),pr=s.querySelector(".pr");
+      if(tg)tg.textContent=t[0]||c[0];if(h)h.textContent=t[1]||c[1];if(p)p.textContent=t[2]||c[2];if(pr)pr.textContent=t[3]||c[3]});
     $("qrs").querySelectorAll(".l").forEach((e,i)=>{const q=(cfg.qrs||[])[i];if(!q)return;const lab=(tr&&tr.qrs&&tr.qrs[i])||q[0];if(e.firstElementChild)e.firstElementChild.textContent=lab;else e.textContent=lab});
     tick();renderSBB();
     st.classList.remove("fade");

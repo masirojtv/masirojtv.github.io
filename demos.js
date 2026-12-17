@@ -76,15 +76,14 @@ DEMOS.restaurant={
 
 /* ================= MÖBEL ================= */
 DEMOS.moebel={
- sector:"Möbel",name:"Herdem Möbel",slogan:"Möbel & Wohnideen · Bahnhofstrasse 3, Dietlikon",logo:"",accent:"#d9b38c",bg:"#0b0c0d",panel:"#16181a",panel2:"#1e2124",glow:"#2b2a26",slideSec:7,
+ sector:"Möbel",name:"Herdem Möbel",slogan:"Möbel & Wohnideen · Bahnhofstrasse 3, Dietlikon",logo:"",accent:"#d9b38c",bg:"#0b0c0d",panel:"#16181a",panel2:"#1e2124",glow:"#2b2a26",slideSec:7,photoCover:true,
  videos:["v/hm1.mp4","v/hm2.mp4","v/hm3.mp4","v/hm4.mp4"],
  rating:0,ratingCount:0,reviewsUrl:"",reviews:[],reviewInvite:"https://www.google.com/maps/search/?api=1&query=Herdem%20M%C3%B6bel%20Dietlikon",
  camps:[
-  ["Beispiel · Aktion","Ecksofa Lugano","Stoff, 3 Farben, Schlaffunktion · statt CHF 2'490.–","CHF 1'990.–","🛋️","#3b3024","#8c6d4f"],
-  ["Beispiel · Neu","Boxspringbett Davos","180 × 200 cm, inkl. Topper","CHF 1'690.–","🛏️","#1f2a36","#4b6a88"],
-  ["Beispiel · Massivholz","Esstisch Eiche","Schweizer Schreinerqualität, ausziehbar","ab CHF 1'290.–","🪵","#3a2a17","#9a6b35"],
-  ["Beispiel · Service","Lieferung & Montage gratis","Ab einem Einkauf von CHF 500.–","","🚚","#1d3b2a","#2e8b57"],
-  ["Beispiel · Finanzierung","0 % Teilzahlung","Bis 24 Monate, ohne Zusatzkosten","","💳","#2a1f3d","#6c4fa3"]
+  ["Schlafzimmer","Armoni Schlafzimmer-Set","Bett, Schminktisch & Nachttische · Kostenloser Versand","Preis auf Anfrage","img/hm_armoni.jpg"],
+  ["Esszimmer","Armoni Esszimmergarnitur","Tisch, Stühle & Sideboard im Set","Preis auf Anfrage","img/hm_armoni_ess.jpg"],
+  ["Wohnen","Ayasofya Kollektion","TV-Wand, Sofa & Sessel · zeitloses Design","Preis auf Anfrage","img/hm_ayasofya.jpg"],
+  ["Service","Per WhatsApp bestellen","+41 79 860 96 93 · Kostenloser Versand","","💬","#14301f","#25a35a"]
  ],
  qrs:[["Website","https://herdemmobel.ch"],["Anrufen","tel:+41798609693"],["Route","https://www.google.com/maps/dir/?api=1&destination=Bahnhofstrasse%203%2C%208305%20Dietlikon"]],
  langs:["de","fr","it","en"],langSec:12,
@@ -93,13 +92,13 @@ DEMOS.moebel={
  ticker:"Herdem Möbel  •  Bahnhofstrasse 3, 8305 Dietlikon  •  Tel. +41 79 860 96 93  •  herdemmobel.ch  •  Sofas, Betten, Esstische und mehr",
  tr:{
   fr:{slogan:"Meubles & idées déco · Bahnhofstrasse 3, Dietlikon",ticker:"Herdem Möbel  •  Bahnhofstrasse 3, 8305 Dietlikon  •  Tél. +41 79 860 96 93  •  herdemmobel.ch  •  Canapés, lits, tables et plus",
-   camps:[["Exemple · Action","Canapé d'angle Lugano","Tissu, 3 coloris, couchage · au lieu de CHF 2'490.–"],["Exemple · Nouveau","Lit boxspring Davos","180 × 200 cm, surmatelas inclus"],["Exemple · Bois massif","Table à manger chêne","Qualité d'ébéniste suisse, extensible"],["Exemple · Service","Livraison & montage offerts","Dès CHF 500.– d'achat"],["Exemple · Financement","Paiement échelonné 0 %","Jusqu'à 24 mois, sans frais"]],
+   camps:[["Chambre","Chambre à coucher Armoni","Lit, coiffeuse & chevets · livraison gratuite","Prix sur demande"],["Salle à manger","Salle à manger Armoni","Table, chaises & buffet en set","Prix sur demande"],["Séjour","Collection Ayasofya","Meuble TV, canapé & fauteuil · design intemporel","Prix sur demande"],["Service","Commander par WhatsApp","+41 79 860 96 93 · livraison gratuite"]],
    qrs:["Site web","Appeler","Itinéraire"]},
   it:{slogan:"Mobili & idee d'arredo · Bahnhofstrasse 3, Dietlikon",ticker:"Herdem Möbel  •  Bahnhofstrasse 3, 8305 Dietlikon  •  Tel. +41 79 860 96 93  •  herdemmobel.ch  •  Divani, letti, tavoli e altro",
-   camps:[["Esempio · Azione","Divano angolare Lugano","Tessuto, 3 colori, funzione letto · invece di CHF 2'490.–"],["Esempio · Novità","Letto boxspring Davos","180 × 200 cm, topper incluso"],["Esempio · Legno massello","Tavolo da pranzo rovere","Qualità artigianale svizzera, allungabile"],["Esempio · Servizio","Consegna e montaggio gratis","Da CHF 500.– di acquisto"],["Esempio · Finanziamento","Rate allo 0 %","Fino a 24 mesi, senza costi"]],
+   camps:[["Camera","Camera da letto Armoni","Letto, toeletta & comodini · spedizione gratuita","Prezzo su richiesta"],["Sala da pranzo","Sala da pranzo Armoni","Tavolo, sedie & credenza in set","Prezzo su richiesta"],["Soggiorno","Collezione Ayasofya","Parete TV, divano & poltrona · design senza tempo","Prezzo su richiesta"],["Servizio","Ordina via WhatsApp","+41 79 860 96 93 · spedizione gratuita"]],
    qrs:["Sito web","Chiama","Percorso"]},
   en:{slogan:"Furniture & interior ideas · Bahnhofstrasse 3, Dietlikon",ticker:"Herdem Möbel  •  Bahnhofstrasse 3, 8305 Dietlikon  •  Phone +41 79 860 96 93  •  herdemmobel.ch  •  Sofas, beds, dining tables and more",
-   camps:[["Example · Sale","Corner sofa Lugano","Fabric, 3 colours, sleeper · was CHF 2,490"],["Example · New","Box-spring bed Davos","180 × 200 cm, topper included"],["Example · Solid wood","Oak dining table","Swiss joinery quality, extendable"],["Example · Service","Free delivery & assembly","On orders over CHF 500"],["Example · Financing","0% instalments","Up to 24 months, no extra cost"]],
+   camps:[["Bedroom","Armoni bedroom set","Bed, dressing table & nightstands · free delivery","Price on request"],["Dining","Armoni dining set","Table, chairs & sideboard as a set","Price on request"],["Living","Ayasofya collection","TV wall, sofa & armchair · timeless design","Price on request"],["Service","Order via WhatsApp","+41 79 860 96 93 · free delivery"]],
    qrs:["Website","Call us","Directions"]}
  }
 };
