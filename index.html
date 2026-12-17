@@ -18,7 +18,20 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Se
 #live{font-size:17px;color:var(--muted);display:flex;align-items:center;gap:8px;margin-top:4px}
 #live i{width:10px;height:10px;border-radius:50%;background:#2ee66b;box-shadow:0 0 10px #2ee66b;animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.3}}
-#clock{margin-left:auto;text-align:right}
+#clock{text-align:right;min-width:300px}
+#info{margin-left:auto;display:flex;align-items:center;gap:26px}
+#sbb{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:8px 16px;min-width:460px;display:none}
+#sbb .h{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:3px;display:flex;align-items:center;gap:8px}
+#sbb .h b{background:#eb0000;color:#fff;border-radius:4px;padding:0 5px;font-size:12px;letter-spacing:0}
+#sbb .r{display:grid;grid-template-columns:86px 52px 1fr 64px;gap:8px;font-size:17px;line-height:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#sbb .r .ln{background:#fff;color:#111;border-radius:4px;text-align:center;font-weight:700;font-size:14px;align-self:center;line-height:18px}
+#sbb .r .to{overflow:hidden;text-overflow:ellipsis}#sbb .r .pl{color:var(--muted);text-align:right}#sbb .r .dl{color:#ff6b5b;font-size:14px;margin-left:4px}
+#wx{display:none;align-items:center;gap:10px}
+#wx .i{font-size:44px}#wx b{font-size:36px;font-weight:700}#wx small{display:block;font-size:15px;color:var(--muted)}
+#langs{display:flex;gap:6px}
+#langs i{font-style:normal;font-size:13px;font-weight:700;letter-spacing:1px;padding:4px 8px;border-radius:8px;color:var(--muted);background:rgba(255,255,255,.05);transition:.4s}
+#langs i.on{background:var(--accent);color:#111}
+.tr{transition:opacity .45s}.fade .tr{opacity:0}
 #time{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
 #date{font-size:18px;color:var(--muted)}
 /* columns */
@@ -61,9 +74,14 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Se
 #dots{display:flex;gap:8px;justify-content:center;padding:14px 0}
 #dots i{width:10px;height:10px;border-radius:5px;background:rgba(255,255,255,.2);transition:.4s}
 #dots i.on{width:30px;background:var(--accent)}
-#qrs{display:flex;justify-content:center;gap:26px;padding:4px 20px 26px}
+#qrs{display:flex;justify-content:center;align-items:flex-end;gap:22px;padding:4px 16px 24px}
 .qr{text-align:center}
-.qr .box{width:128px;height:128px;background:#fff;border-radius:14px;padding:8px}
+.qr .box{width:118px;height:118px;background:#fff;border-radius:14px;padding:8px;position:relative}
+.qr.rate .box{box-shadow:0 0 0 4px var(--accent),0 0 30px rgba(255,200,80,.35)}
+.qr.rate .stars{color:var(--accent);font-size:15px;letter-spacing:2px;margin-bottom:4px}
+.qr.twint .box{box-shadow:0 0 0 4px #000,0 0 0 6px #fff}
+.qr.twint .l{color:#fff!important}.qr.twint .l b{background:#000;color:#fff;padding:1px 8px;border-radius:6px;border:1px solid #fff;letter-spacing:1px}
+.qr .sp{height:19px}
 .qr .box svg{width:100%;height:100%;display:block}
 .qr div.l{font-size:15px;color:var(--muted);margin-top:8px;font-weight:600}
 /* ticker */
@@ -92,18 +110,19 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Se
 <div id="stage">
   <div id="hdr">
     <div id="logo"></div>
-    <div><div id="bname"></div><div id="live"><i></i><span id="slogan">Canlı yayında</span></div></div>
-    <div id="clock"><div id="time"></div><div id="date"></div></div>
+    <div><div id="bname"></div><div id="live"><i></i><span id="slogan" class="tr">Canlı yayında</span></div></div>
+    <div id="info"><div id="sbb"></div><div id="wx"></div><div id="langs"></div></div>
+    <div id="clock"><div id="time"></div><div id="date" class="tr"></div></div>
   </div>
   <div id="cols">
     <div class="card" id="rcard">
-      <div class="title">Das sagen unsere Kunden</div>
-      <div id="rsum"></div>
+      <div class="title tr" data-t="rev">Das sagen unsere Kunden</div>
+      <div id="rsum" class="tr"></div>
       <div id="rwrap"><div id="rlist"></div></div>
     </div>
     <div class="card" id="vcard"><div id="vph"><div class="em">🎬</div><h3>Dikey videolarınız burada döner</h3><p>Yönetim panelinden video ekleyin (⚙️ veya A tuşu)</p></div><div id="vtag"></div></div>
     <div class="card" id="ccard">
-      <div class="title">Aus unserem Sortiment</div>
+      <div class="title tr" data-t="camp">Aus unserem Sortiment</div>
       <div id="cslides"></div>
       <div id="dots"></div>
       <div id="qrs"></div>
@@ -142,7 +161,19 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Se
   <h2>Kampanyalar (sağ alan)</h2>
   <label>Her satır <code>etiket | başlık | açıklama | fiyat | emoji veya görsel adresi | renk1 | renk2</code></label><textarea id="f_camps"></textarea>
   <h2>QR kodlar</h2>
-  <label>Her satır <code>etiket | adres</code> (en fazla 3)</label><textarea id="f_qrs" style="min-height:80px"></textarea>
+  <label>Her satır <code>etiket | adres | tür</code> (en fazla 4)</label><textarea id="f_qrs" style="min-height:80px"></textarea>
+  <h2>İsviçre özellikleri</h2>
+  <div class="row">
+    <div><label>Diller (sırayla döner: de,fr,it,en)</label><input id="f_langs"></div>
+    <div><label>Dil değişim süresi (sn)</label><input id="f_langsec" type="number" min="5"></div>
+    <div><label>SBB durağı (boş = gizle)</label><input id="f_sbb" placeholder="Schönenwerd SO"></div>
+  </div>
+  <div class="row">
+    <div><label>Hava: yer adı (boş = gizle)</label><input id="f_wxp"></div>
+    <div><label>Hava: enlem</label><input id="f_wxlat" type="number" step="0.001"></div>
+    <div><label>Hava: boylam</label><input id="f_wxlon" type="number" step="0.001"></div>
+  </div>
+  <div class="hint">QR satırına üçüncü alan ekleyebilirsiniz: <code>rate</code> (Google yorum QR'ı, parlak çerçeve) veya <code>twint</code> (TWINT ödeme QR'ı). Örnek: <code>TWINT | https://... | twint</code></div>
   <h2>Alt bant duyurusu</h2>
   <input id="f_ticker">
   <div class="btns">
@@ -2470,10 +2501,36 @@ const DEMO={
   ["Imbiss","Fritteuse","Für den täglichen Einsatz gebaut","","img/kart_5_fritteuse.jpg"],
   ["Kühlung","Glastür-Kühlschrank","Getränke perfekt präsentiert","","img/kart_6_glastuerkuehlschrank.jpg"]
  ],
- qrs:[["Website","https://mrgastro.ch"],["Google Bewertung","https://www.google.com/maps/search/?api=1&query=M%26R%20Gastro%20Schweiz%20Gretzenbach"],["Route","https://www.google.com/maps/dir/?api=1&destination=Oltnerstrasse%2026%2C%205014%20Gretzenbach"]],
+ qrs:[["Bewerten Sie uns","https://www.google.com/maps/search/?api=1&query=M%26R%20Gastro%20Schweiz%20Gretzenbach","rate"],["TWINT","https://www.twint.ch","twint"],["Website","https://mrgastro.ch"],["Route","https://www.google.com/maps/dir/?api=1&destination=Oltnerstrasse%2026%2C%205014%20Gretzenbach"]],
+ langs:["de","fr","it","en"],langSec:12,
+ sbb:"Schönenwerd SO",
+ weather:{place:"Gretzenbach",lat:47.36,lon:7.997},
+ tr:{
+  fr:{slogan:"De l'idée à la vision · Showroom Gretzenbach",
+   ticker:"Showroom : Oltnerstrasse 26, 5014 Gretzenbach  •  Tél. +41 58 668 69 69  •  Conseil, livraison et installation d'un seul fournisseur  •  De l'idée à la vision  •  mrgastro.ch",
+   camps:[["Showroom","Four à pizza","La qualité du four en pierre pour votre établissement"],["Best-seller","Grill à döner","Robuste, économique, livrable immédiatement"],["Pro","Four mixte vapeur","Vapeur, cuisson et rôtissage en un seul appareil"],["Café & Bar","Machine à espresso","Conseil, livraison et installation"],["Snack","Friteuse","Conçue pour un usage quotidien"],["Froid","Frigo à porte vitrée","Vos boissons parfaitement présentées"]],
+   qrs:["Évaluez-nous","TWINT","Site web","Itinéraire"]},
+  it:{slogan:"Dall'idea alla visione · Showroom Gretzenbach",
+   ticker:"Showroom: Oltnerstrasse 26, 5014 Gretzenbach  •  Tel. +41 58 668 69 69  •  Consulenza, consegna e montaggio da un unico fornitore  •  Dall'idea alla visione  •  mrgastro.ch",
+   camps:[["Showroom","Forno per pizza","Qualità del forno a pietra per il vostro locale"],["Più venduto","Griglia per kebab","Robusta, efficiente, subito disponibile"],["Pro","Forno combinato","Vapore, cottura e forno in un unico apparecchio"],["Café & Bar","Macchina per espresso","Consulenza, consegna e montaggio"],["Snack","Friggitrice","Costruita per l'uso quotidiano"],["Refrigerazione","Frigo con porta in vetro","Bevande presentate alla perfezione"]],
+   qrs:["Valutateci","TWINT","Sito web","Percorso"]},
+  en:{slogan:"From idea to vision · Showroom Gretzenbach",
+   ticker:"Showroom: Oltnerstrasse 26, 5014 Gretzenbach  •  Phone +41 58 668 69 69  •  Advice, delivery and installation from a single source  •  From idea to vision  •  mrgastro.ch",
+   camps:[["Showroom","Pizza oven","Stone-oven quality for your venue"],["Bestseller","Doner grill","Robust, efficient, available now"],["Pro","Combi steamer","Steam, bake and cook in one unit"],["Café & Bar","Espresso machine","Advice, delivery and installation"],["Snack bar","Deep fryer","Built for daily use"],["Cooling","Glass-door fridge","Drinks perfectly presented"]],
+   qrs:["Rate us","TWINT","Website","Directions"]}
+ },
  ticker:"Showroom: Oltnerstrasse 26, 5014 Gretzenbach  •  Tel. +41 58 668 69 69  •  Beratung, Lieferung und Montage aus einer Hand  •  Von der Idee zur Vision  •  mrgastro.ch"
 };
-const KEY="tvscreen.cfg.mrg.v1";
+const KEY="tvscreen.cfg.mrg.v2";
+const UI={
+ de:{rev:"Das sagen unsere Kunden",camp:"Aus unserem Sortiment",gb:"Google-Bewertungen",trains:"Nächste Züge ab",pl:"Gl.",loc:"de-CH",now:"jetzt"},
+ fr:{rev:"Ce que disent nos clients",camp:"Notre assortiment",gb:"avis Google",trains:"Prochains trains depuis",pl:"Voie",loc:"fr-CH",now:"maint."},
+ it:{rev:"Cosa dicono i nostri clienti",camp:"Il nostro assortimento",gb:"recensioni Google",trains:"Prossimi treni da",pl:"Bin.",loc:"it-CH",now:"ora"},
+ en:{rev:"What our customers say",camp:"From our range",gb:"Google reviews",trains:"Next trains from",pl:"Pl.",loc:"en-GB",now:"now"}
+};
+let lang="de";
+const T=k=>(UI[lang]||UI.de)[k];
+const TR=()=>lang==="de"?null:(cfg.tr||{})[lang];
 let cfg=load();
 function load(){try{const p=new URLSearchParams(location.search).get("cfg");if(p)return Object.assign({},DEMO,JSON.parse(decodeURIComponent(escape(atob(p)))));const s=localStorage.getItem(KEY);if(s)return Object.assign({},DEMO,JSON.parse(s))}catch(e){console.warn(e)}return JSON.parse(JSON.stringify(DEMO))}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}}
@@ -2485,7 +2542,7 @@ function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$("stage").sty
 addEventListener("resize",fit);fit();
 
 /* clock */
-function tick(){const d=new Date();$("time").textContent=d.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"});$("date").textContent=d.toLocaleDateString("de-CH",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function tick(){const d=new Date();$("time").textContent=d.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"});$("date").textContent=d.toLocaleDateString(T("loc"),{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
 setInterval(tick,1000);tick();
 
 /* video storage (IndexedDB) */
@@ -2534,7 +2591,7 @@ async function buildReviews(){
   let list=cfg.reviews,rating=cfg.rating,count=cfg.ratingCount;
   if(cfg.reviewsUrl){try{const j=await (await fetch(cfg.reviewsUrl,{cache:"no-store"})).json();if(j.reviews){list=j.reviews.map(r=>[r.rating,r.text,r.author]);rating=j.rating??rating;count=j.count??count}}catch(e){console.warn("yorumlar alınamadı",e)}}
   list=(list||[]).filter(r=>+r[0]>=4);
-  $("rsum").innerHTML=`<b>${esc(Number(rating).toFixed(1))}</b><div><div class="st">${stars(rating)}</div><small>${esc(Number(count).toLocaleString("de-CH"))} Google-Bewertungen</small></div>`;
+  $("rsum").innerHTML=`<b>${esc(Number(rating).toFixed(1))}</b><div><div class="st">${stars(rating)}</div><small>${esc(Number(count).toLocaleString("de-CH"))} <span data-t="gb">${esc(T("gb"))}</span></small></div>`;
   const html=list.map(r=>`<div class="rv"><span class="gbadge">G Google</span><div class="st">${stars(r[0])}</div><p>“${esc(r[1])}”</p><span>${esc(r[2])}</span></div>`).join("");
   const el=$("rlist");el.innerHTML=html+html;
   cancelAnimationFrame(rAnim);let y=0,last=performance.now();
@@ -2550,7 +2607,7 @@ function buildCamps(){
     const [tag,title,desc,price,media,c1,c2]=c;const isImg=/^(https?:|data:)|\.(jpe?g|png|webp|gif)$/i.test(media||"");
     const s=document.createElement("div");s.className="slide"+(isImg?" img":"");
     s.style.background=isImg?`url("${media}")`:`linear-gradient(145deg,${c1||"#333"},${c2||"#666"})`;
-    s.innerHTML=`${!isImg&&media?`<div class="em">${esc(media)}</div>`:""}${tag?`<div class="tg">${esc(tag)}</div>`:""}<h2>${esc(title)}</h2>${desc?`<p>${esc(desc)}</p>`:""}${price?`<div class="pr">${esc(price)}</div>`:""}`;
+    s.innerHTML=`${!isImg&&media?`<div class="em">${esc(media)}</div>`:""}${tag?`<div class="tg tr">${esc(tag)}</div>`:""}<h2 class="tr">${esc(title)}</h2>${desc?`<p class="tr">${esc(desc)}</p>`:""}${price?`<div class="pr">${esc(price)}</div>`:""}`;
     box.appendChild(s);dots.appendChild(document.createElement("i"));
   });
   cIdx=0;clearInterval(cTimer);showCamp();cTimer=setInterval(showCamp,Math.max(3,+cfg.slideSec||8)*1000);
@@ -2559,7 +2616,10 @@ function showCamp(){const s=$("cslides").children,d=$("dots").children;if(!s.len
 
 /* QR */
 function buildQRs(){
-  $("qrs").innerHTML=(cfg.qrs||[]).slice(0,3).map(([l,u])=>{let svg="";try{const q=qrcode(0,"M");q.addData(u);q.make();svg=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}return `<div class="qr"><div class="box">${svg}</div><div class="l">${esc(l)}</div></div>`}).join("");
+  const anyRate=(cfg.qrs||[]).some(q=>q[2]==="rate");
+  $("qrs").innerHTML=(cfg.qrs||[]).slice(0,4).map(([l,u,t])=>{let svg="";try{const q=qrcode(0,"M");q.addData(u);q.make();svg=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}
+    const lab=t==="twint"?`<b>${esc(l)}</b>`:esc(l);
+    return `<div class="qr ${t==="rate"?"rate":t==="twint"?"twint":""}">${t==="rate"?'<div class="stars">★★★★★</div>':anyRate?'<div class="sp"></div>':""}<div class="box">${svg}</div><div class="l tr">${lab}</div></div>`}).join("");
 }
 
 function applyAll(){
@@ -2571,6 +2631,66 @@ function applyAll(){
   $("tickin").textContent=cfg.ticker;$("tick").style.display=cfg.ticker?"flex":"none";
   $("tickin").style.animationDuration=Math.max(20,(cfg.ticker||"").length/6)+"s";
   buildReviews();buildCamps();buildQRs();buildVideos();
+  startLangs();buildSBB();buildWx();
+}
+
+/* ---------- 4 languages ---------- */
+let lTimer=null,lIdx=0;
+function startLangs(){
+  const ls=(cfg.langs||["de"]).filter(l=>UI[l]);if(!ls.length)ls.push("de");
+  $("langs").innerHTML=ls.length>1?ls.map(l=>`<i data-l="${l}">${l.toUpperCase()}</i>`).join(""):"";
+  clearInterval(lTimer);lIdx=0;setLang(ls[0],true);
+  if(ls.length>1)lTimer=setInterval(()=>{lIdx=(lIdx+1)%ls.length;setLang(ls[lIdx])},Math.max(5,+cfg.langSec||12)*1000);
+}
+function setLang(l,instant){
+  const st=$("stage");
+  const doIt=()=>{
+    lang=l;document.documentElement.lang=l;
+    $("langs").querySelectorAll("i").forEach(i=>i.classList.toggle("on",i.dataset.l===l));
+    document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));
+    const tr=TR();
+    $("slogan").textContent=(tr&&tr.slogan)||cfg.slogan;
+    const sl=$("cslides").children;
+    (cfg.camps||[]).forEach((c,i)=>{const s=sl[i];if(!s)return;const t=(tr&&tr.camps&&tr.camps[i])||c;
+      const tg=s.querySelector(".tg"),h=s.querySelector("h2"),p=s.querySelector("p");
+      if(tg)tg.textContent=t[0]||c[0];if(h)h.textContent=t[1]||c[1];if(p)p.textContent=t[2]||c[2]});
+    $("qrs").querySelectorAll(".l").forEach((e,i)=>{const q=(cfg.qrs||[])[i];if(!q)return;const lab=(tr&&tr.qrs&&tr.qrs[i])||q[0];if(e.firstElementChild)e.firstElementChild.textContent=lab;else e.textContent=lab});
+    tick();renderSBB();
+    st.classList.remove("fade");
+  };
+  if(instant)return doIt();
+  st.classList.add("fade");setTimeout(doIt,450);
+}
+/* ticker switches language only when a full pass ends */
+$("tickin").addEventListener("animationiteration",()=>{const tr=TR();const t=(tr&&tr.ticker)||cfg.ticker;if(t&&$("tickin").textContent!==t)$("tickin").textContent=t});
+
+/* ---------- SBB departures (transport.opendata.ch) ---------- */
+let sbbData=null,sbbTimer=null;
+async function buildSBB(){
+  clearInterval(sbbTimer);sbbData=null;renderSBB();
+  if(!cfg.sbb)return;
+  const load=async()=>{try{const r=await fetch("https://transport.opendata.ch/v1/stationboard?limit=8&station="+encodeURIComponent(cfg.sbb));const j=await r.json();
+    sbbData={name:(j.station&&j.station.name||cfg.sbb).replace(/\s+(SO|AG|BE|ZH|LU|SG)$/,""),list:(j.stationboard||[]).map(b=>({ts:b.stop.departureTimestamp*1000,delay:b.stop.delay||0,pl:b.stop.platform||"",line:(b.category||"")+(b.number||""),to:b.to}))};}catch(e){console.warn("SBB",e)}renderSBB()};
+  load();sbbTimer=setInterval(load,60000);
+}
+function renderSBB(){
+  const el=$("sbb");if(!cfg.sbb||!sbbData){el.style.display="none";return}
+  const now=Date.now(),rows=sbbData.list.filter(d=>d.ts+d.delay*60000>now-30000).slice(0,3);
+  if(!rows.length){el.style.display="none";return}
+  el.style.display="block";
+  el.innerHTML=`<div class="h"><b>SBB</b>${esc(T("trains"))} ${esc(sbbData.name)}</div>`+rows.map(d=>`<div class="r"><span>${new Date(d.ts).toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"})}${d.delay?`<span class="dl">+${d.delay}'</span>`:""}</span><span class="ln">${esc(d.line)}</span><span class="to">${esc(d.to)}</span><span class="pl">${d.pl?esc(T("pl"))+" "+esc(d.pl):""}</span></div>`).join("");
+}
+setInterval(renderSBB,30000);
+
+/* ---------- weather (open-meteo.com) ---------- */
+let wxTimer=null;
+const WXI=c=>c===0?"☀️":c<=2?"🌤️":c===3?"☁️":c<=48?"🌫️":c<=57?"🌦️":c<=67?"🌧️":c<=77?"❄️":c<=82?"🌧️":c<=86?"🌨️":"⛈️";
+async function buildWx(){
+  clearInterval(wxTimer);const el=$("wx");el.style.display="none";
+  const w=cfg.weather;if(!w||!w.place||w.lat==null||w.lon==null)return;
+  const load=async()=>{try{const j=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${+w.lat}&longitude=${+w.lon}&current=temperature_2m,weather_code&timezone=Europe%2FZurich`)).json();
+    const c=j.current;el.innerHTML=`<div class="i">${WXI(c.weather_code)}</div><div><b>${Math.round(c.temperature_2m)}°</b><small>${esc(w.place)}</small></div>`;el.style.display="flex"}catch(e){console.warn("Wetter",e)}};
+  load();wxTimer=setInterval(load,15*60000);
 }
 applyAll();
 setInterval(()=>{if(cfg.reviewsUrl)buildReviews()},30*60*1000);
@@ -2582,6 +2702,8 @@ async function fillAdmin(){
   $("f_vurls").value=(cfg.videos||[]).join("\n");$("f_rating").value=cfg.rating;$("f_rcount").value=cfg.ratingCount;$("f_rurl").value=cfg.reviewsUrl||"";
   $("f_reviews").value=cfg.reviews.map(r=>r.join(" | ")).join("\n");$("f_camps").value=cfg.camps.map(r=>r.join(" | ")).join("\n");
   $("f_qrs").value=cfg.qrs.map(r=>r.join(" | ")).join("\n");$("f_ticker").value=cfg.ticker;
+  $("f_langs").value=(cfg.langs||[]).join(",");$("f_langsec").value=cfg.langSec||12;$("f_sbb").value=cfg.sbb||"";
+  const w=cfg.weather||{};$("f_wxp").value=w.place||"";$("f_wxlat").value=w.lat??"";$("f_wxlon").value=w.lon??"";
   const vs=await vAll().catch(()=>[]);
   $("vlist").innerHTML=vs.map(v=>`<div><span>📼 ${esc(v.name)} (${(v.blob.size/1048576).toFixed(1)} MB)${v.temp?' <em style="color:var(--accent)">· bu cihaza kaydedilemedi, sayfa yenilenene kadar oynar</em>':''}</span><button data-id="${v.id}">Sil</button></div>`).join("")||'<div style="color:var(--muted)">Yüklü video yok</div>';
   $("vlist").querySelectorAll("button").forEach(b=>b.onclick=async()=>{await vDel(+b.dataset.id);fillAdmin();buildVideos()});
@@ -2591,7 +2713,9 @@ function readAdmin(){
   cfg.videos=$("f_vurls").value.split("\n").map(s=>s.trim()).filter(Boolean);
   cfg.rating=+$("f_rating").value||0;cfg.ratingCount=+$("f_rcount").value||0;cfg.reviewsUrl=$("f_rurl").value.trim();
   cfg.reviews=lines($("f_reviews").value).map(r=>[+r[0]||5,r[1]||"",r[2]||""]);
-  cfg.camps=lines($("f_camps").value);cfg.qrs=lines($("f_qrs").value).map(r=>[r[0],r.slice(1).join("|")]);
+  cfg.camps=lines($("f_camps").value);cfg.qrs=lines($("f_qrs").value).map(r=>r[2]?[r[0],r[1],r[2]]:[r[0],r[1]]);
+  cfg.langs=$("f_langs").value.split(",").map(x=>x.trim().toLowerCase()).filter(x=>UI[x]);cfg.langSec=+$("f_langsec").value||12;cfg.sbb=$("f_sbb").value.trim();
+  cfg.weather={place:$("f_wxp").value.trim(),lat:parseFloat($("f_wxlat").value),lon:parseFloat($("f_wxlon").value)};
   cfg.ticker=$("f_ticker").value;
 }
 function openAdm(){fillAdmin();$("adm").style.display="block"}
