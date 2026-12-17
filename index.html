@@ -90,7 +90,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Se
 /* ticker */
 #tick{position:absolute;left:0;right:0;bottom:0;height:70px;background:rgba(0,0,0,.35);border-top:1px solid rgba(255,255,255,.06);overflow:hidden;display:flex;align-items:center}
 #tick .lab{flex:none;height:100%;display:flex;align-items:center;padding:0 28px;background:var(--accent);color:#111;font-weight:800;font-size:20px;letter-spacing:1px;z-index:2}
-#tickin{white-space:nowrap;font-size:24px;padding-left:100%;animation:mq linear infinite}
+#tickin{position:absolute;left:0;top:50%;white-space:nowrap;font-size:24px;will-change:transform;transform:translate(1920px,-50%)}
 @keyframes mq{to{transform:translateX(-100%)}}
 /* admin */
 #gear{position:fixed;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;border:0;font-size:20px;cursor:pointer;opacity:.25;z-index:50}
@@ -2634,7 +2634,18 @@ function applyAll(){
 /* ---------- 4 languages ---------- */
 let lTimer=null,lIdx=0,LS=["de"];
 /* gleichmässige Laufschrift-Geschwindigkeit (px/s), unabhängig von der Textlänge */
-function tickSpeed(){const e=$("tickin");e.style.animationDuration=Math.max(10,e.scrollWidth/(+cfg.tickSpeed||140))+"s"}
+/* Laufschrift per JS: startet immer ganz rechts ausserhalb, läuft komplett durch; Text/Sprache wechselt nur, wenn sie unsichtbar ist */
+let tkX=null,tkLast=0;
+function tickSpeed(){tkX=null}
+function tkFrame(t){
+  const e=$("tickin"),W=$("tick").offsetWidth||1920;
+  if(tkX===null){tkX=W;tkLast=t}
+  const dt=Math.min(100,t-tkLast);tkLast=t;tkX-=dt*(+cfg.tickSpeed||140)/1000;
+  if(tkX<-e.offsetWidth){tkX=W;tickPassEnd()}
+  e.style.transform=`translate(${tkX}px,-50%)`;
+  requestAnimationFrame(tkFrame)}
+requestAnimationFrame(tkFrame);
+function tickPassEnd(){if(LS.length>1){lIdx=(lIdx+1)%LS.length;const l=LS[lIdx];const tr=l==="de"?null:(cfg.tr||{})[l];$("tickin").textContent=(tr&&tr.ticker)||cfg.ticker;setLang(l)}}
 function startLangs(){
   const ls=(cfg.langs||["de"]).filter(l=>UI[l]);if(!ls.length)ls.push("de");LS=ls;
   $("langs").innerHTML=ls.length>1?ls.map(l=>`<i data-l="${l}">${l.toUpperCase()}</i>`).join(""):"";
@@ -2655,7 +2666,7 @@ function setLang(l,instant){
       const tg=s.querySelector(".tg"),h=s.querySelector("h2"),p=s.querySelector("p"),pr=s.querySelector(".pr");
       if(tg)tg.textContent=t[0]||c[0];if(h)h.textContent=t[1]||c[1];if(p)p.textContent=t[2]||c[2];if(pr)pr.textContent=t[3]||c[3]});
     $("qrs").querySelectorAll(".l").forEach((e,i)=>{const q=(cfg.qrs||[])[i];if(!q)return;const lab=(tr&&tr.qrs&&tr.qrs[i])||q[0];if(e.firstElementChild)e.firstElementChild.textContent=lab;else e.textContent=lab});
-    const tk=(tr&&tr.ticker)||cfg.ticker;if(tk&&$("tickin").textContent!==tk){$("tickin").textContent=tk;tickSpeed()}
+    const tk=(tr&&tr.ticker)||cfg.ticker;if(tk&&$("tickin").textContent!==tk){$("tickin").textContent=tk;tkX=null}
     tick();renderSBB();
     st.classList.remove("fade");
   };
@@ -2663,7 +2674,7 @@ function setLang(l,instant){
   st.classList.add("fade");setTimeout(doIt,450);
 }
 /* ticker switches language only when a full pass ends */
-$("tickin").addEventListener("animationiteration",()=>{if(LS.length>1){lIdx=(lIdx+1)%LS.length;setLang(LS[lIdx])}});
+
 
 /* ---------- SBB departures (transport.opendata.ch) ---------- */
 let sbbData=null,sbbTimer=null;
