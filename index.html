@@ -226,8 +226,18 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Se
     <div><label>Günler (1=Pzt … 7=Paz, örn. 1-5)</label><input id="m_days" placeholder="1-5"></div>
     <div><label>Fotoğraf adresi (isteğe bağlı)</label><input id="m_img" placeholder="img/menu.jpg"></div>
   </div>
-  <label>Müşterinin kendisi telefondan değiştirsin: yayınlanmış Google Tablo adresi (CSV) – doluysa bu kullanılır</label>
+
+  <h2>📱 Müşterinin telefon paneli (Google Tablo)</h2>
+  <label>Müşterinin tablosu – "Web'de yayınla" CSV adresi</label>
   <input id="m_sheet" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
+  <label>Müşteri neleri değiştirebilir? (logo, renkler, QR kodlar ve videolar her zaman sadece sende)</label>
+  <div style="display:flex;gap:18px;flex-wrap:wrap" id="perm">
+    <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" value="menu" style="width:auto"> Günün menüsü</label>
+    <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" value="offers" style="width:auto"> Teklifler</label>
+    <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" value="hours" style="width:auto"> Açılış saatleri</label>
+    <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" value="radio" style="width:auto"> Radyo</label>
+    <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" value="ticker" style="width:auto"> Alt bant yazısı</label>
+  </div>
   <h2>❄️ Mevsim süsleri</h2>
   <div class="row"><div><label>Noel karı, Yılbaşı, Paskalya, 1 Ağustos</label><select id="f_season"><option value="1">Açık (otomatik)</option><option value="0">Kapalı</option></select></div></div>
   <h2>🎵 Radyo</h2>
@@ -2828,10 +2838,43 @@ function csvParse(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.lengt
   if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
   else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"){row.push(f);rows.push(row);row=[];f=""}else if(c!=="\r")f+=c}
   if(f||row.length){row.push(f);rows.push(row)}return rows}
-async function loadSheet(){if(!cfg.menuSheet){sheetRows=null;return}
-  try{const r=await fetch(cfg.menuSheet+(cfg.menuSheet.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)return;
-    sheetRows=csvParse(await r.text()).slice(1).filter(x=>x[1]&&x[1].trim());try{localStorage.setItem("mtv.sheet."+(KID||DID),JSON.stringify(sheetRows))}catch(e){}checkMenu()}
-  catch(e){try{sheetRows=JSON.parse(localStorage.getItem("mtv.sheet."+(KID||DID)))||sheetRows}catch(_){}}}
+/* Kunden-Tabelle (Google Sheets, "Im Web veröffentlichen" als CSV). Ein Blatt, erste Spalte = Bereich:
+   Menü | Tag | Gericht | Beschreibung | Preis | Von | Bis | Bild
+   Angebot | Etikett | Titel | Beschreibung | Preis | Bild
+   Zeiten | Tag | 08:00-18:30
+   Radio | Swiss Pop / Swiss Jazz / Swiss Classic / SRF 3 / Aus
+   Laufschrift | Text
+   Rechte: nur Bereiche aus cfg.sheetAllow werden übernommen (Logo, Farben, QR, Videos bleiben beim Betreiber). */
+const SHEET_KEYS={"menü":"menu","menu":"menu","angebot":"offers","angebote":"offers","zeiten":"hours","öffnungszeiten":"hours","radio":"radio","laufschrift":"ticker"};
+let sheetApplied="",camps0=null,ticker0=null,tr0=null,hours0=undefined,radio0=undefined;
+function sheetUrl(){return cfg.sheet||cfg.menuSheet||""}
+function applySheet(rows){
+  const allow=cfg.sheetAllow||["menu","offers","hours","radio","ticker"],can=k=>allow.includes(k);
+  const head=(rows[0]||[]).map(x=>String(x).trim().toLowerCase());
+  const D={menu:[],offers:[],hours:{},radio:null,ticker:null};
+  if(head[0]==="tag"){rows.slice(1).forEach(r=>{if(r[1]&&r[1].trim())D.menu.push(r)})}   /* altes Format: nur Menü */
+  else rows.forEach(r=>{const k=SHEET_KEYS[String(r[0]||"").trim().toLowerCase()];const v=r.slice(1).map(x=>String(x??"").trim());
+    if(k==="menu"&&v[1])D.menu.push(v);
+    if(k==="offers"&&v[1])D.offers.push(v);
+    if(k==="hours"&&v[0]){const d=DAYN[v[0].toLowerCase().slice(0,2)];if(d!=null)D.hours[d]=/^(zu|geschlossen|fermé|chiuso|closed|-)$/i.test(v[1])?"":v[1]}
+    if(k==="radio")D.radio=v[0];if(k==="ticker"&&v[0])D.ticker=v[0]});
+  const sig=JSON.stringify([D,allow]);if(sig===sheetApplied)return;sheetApplied=sig;
+  sheetRows=can("menu")&&D.menu.length?D.menu:null;
+  if(camps0===null){camps0=cfg.camps;ticker0=cfg.ticker;tr0=cfg.tr;hours0=cfg.hours;radio0=cfg.radio}
+  const PAL=[["#e85d2a","#8a1c1c"],["#1f6f8b","#0b2a3a"],["#2e7d32","#0f3d14"],["#6a3fb5","#2a1052"]];
+  cfg.camps=can("offers")&&D.offers.length?D.offers.map((o,i)=>{const c=(camps0||[])[i%Math.max(1,(camps0||[]).length)]||[],p=PAL[i%4];return [o[0],o[1],o[2],o[3]?(/^\d/.test(o[3])?"CHF "+o[3]:o[3]):"",o[4]||"✨",c[5]||p[0],c[6]||p[1]]}):camps0;
+  if(can("ticker")&&D.ticker){cfg.ticker=D.ticker;cfg.tr=JSON.parse(JSON.stringify(tr0||{}));for(const l in cfg.tr)delete cfg.tr[l].ticker}else{cfg.ticker=ticker0;cfg.tr=tr0}
+  if(can("hours")&&Object.keys(D.hours).length){const h={};for(let d=0;d<7;d++)h[d]=D.hours[d]??((hours0||{})[d]??"");cfg.hours=h}else cfg.hours=hours0;
+  const RN={"swiss pop":"rsp","radio swiss pop":"rsp","pop":"rsp","swiss jazz":"rsj","jazz":"rsj","swiss classic":"rsc","classic":"rsc","srf 3":"srf3","srf3":"srf3","aus":"","off":"","kein":""};
+  const rk=can("radio")&&D.radio!=null?RN[D.radio.toLowerCase()]:undefined;const newRadio=rk!==undefined?rk:radio0;
+  buildCamps();$("tickin").textContent=(TR()&&TR().ticker)||cfg.ticker;tkX=null;
+  if(newRadio!==cfg.radio){cfg.radio=newRadio;buildRadio()}
+  menuKey="";checkHours();checkMenu()}
+async function loadSheet(){const u=sheetUrl();if(!u){sheetRows=null;return}
+  const LK="mtv.sheet."+(KID||DID);
+  try{const r=await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;
+    const rows=csvParse(await r.text());try{localStorage.setItem(LK,JSON.stringify(rows))}catch(e){}applySheet(rows)}
+  catch(e){try{const c=JSON.parse(localStorage.getItem(LK));if(c)applySheet(c)}catch(_){}}}
 setInterval(loadSheet,5*60*1000);
 const DAYN={so:0,su:0,di:2,tu:2,mi:3,we:3,do:4,th:4,fr:5,sa:6,mo:1};
 function inDays(spec,d){spec=String(spec??"").trim().toLowerCase();if(!spec||spec==="*"||/^t(ä|a)gl|^daily|^jeden/.test(spec))return true;
@@ -2898,12 +2941,13 @@ setInterval(()=>{if(cfg.reviewsUrl)buildReviews()},30*60*1000);
 
 /* admin */
 const lines=t=>t.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>s.split("|").map(x=>x.trim()));
-async function fillAdmin(){
+function sheetRestore(){if(camps0!==null){cfg.camps=camps0;cfg.ticker=ticker0;cfg.tr=tr0;cfg.hours=hours0;cfg.radio=radio0;camps0=null;sheetApplied=""}}
+async function fillAdmin(){sheetRestore();
   $("f_name").value=cfg.name;$("f_slogan").value=cfg.slogan;$("f_logo").value=cfg.logo;$("f_accent").value=cfg.accent;$("f_bg").value=cfg.bg;$("f_slide").value=cfg.slideSec;
   $("f_vurls").value=(cfg.videos||[]).join("\n");$("f_rating").value=cfg.rating;$("f_rcount").value=cfg.ratingCount;$("f_rurl").value=cfg.reviewsUrl||"";
   $("f_reviews").value=cfg.reviews.map(r=>r.join(" | ")).join("\n");$("f_camps").value=cfg.camps.map(r=>r.join(" | ")).join("\n");
   $("f_qrs").value=cfg.qrs.map(r=>r.join(" | ")).join("\n");$("f_ticker").value=cfg.ticker;
-  {const M=cfg.menu||{};$("m_title").value=M.title||"";$("m_desc").value=M.desc||"";$("m_price").value=M.price||"";$("m_from").value=M.from||"";$("m_to").value=M.to||"";$("m_days").value=M.days||"";$("m_img").value=M.img||"";$("m_sheet").value=cfg.menuSheet||"";$("f_season").value=cfg.season===false?"0":"1"}
+  {const M=cfg.menu||{};$("m_title").value=M.title||"";$("m_desc").value=M.desc||"";$("m_price").value=M.price||"";$("m_from").value=M.from||"";$("m_to").value=M.to||"";$("m_days").value=M.days||"";$("m_img").value=M.img||"";$("m_sheet").value=cfg.sheet||cfg.menuSheet||"";const al=cfg.sheetAllow||["menu","offers","hours","radio","ticker"];document.querySelectorAll("#perm input").forEach(i=>i.checked=al.includes(i.value));$("f_season").value=cfg.season===false?"0":"1"}
   for(let d=0;d<7;d++){const e=$("h"+d);e.value=(cfg.hours||{})[d]||"";e.classList.toggle("bad",parseDay(e.value)===null);e.oninput=()=>e.classList.toggle("bad",parseDay(e.value)===null)}$("f_hpad").value=cfg.hoursPad??10;$("f_hlab").value=cfg.hoursLabel===false?"0":"1";$("f_radio").value=typeof cfg.radio==="string"?cfg.radio:"";$("f_rvol").value=Math.round((cfg.radioVol??0.6)*100);$("f_langs").value=(cfg.langs||[]).join(",");$("f_langsec").value=cfg.langSec||12;$("f_sbb").value=cfg.sbb||"";
   const w=cfg.weather||{};$("f_wxp").value=w.place||"";$("f_wxlat").value=w.lat??"";$("f_wxlon").value=w.lon??"";
   const vs=await vAll().catch(()=>[]);
@@ -2916,7 +2960,7 @@ function readAdmin(){
   cfg.rating=+$("f_rating").value||0;cfg.ratingCount=+$("f_rcount").value||0;cfg.reviewsUrl=$("f_rurl").value.trim();
   cfg.reviews=lines($("f_reviews").value).map(r=>[+r[0]||5,r[1]||"",r[2]||""]);
   cfg.camps=lines($("f_camps").value);cfg.qrs=lines($("f_qrs").value).map(r=>r[2]?[r[0],r[1],r[2]]:[r[0],r[1]]);
-  cfg.menu={title:$("m_title").value.trim(),desc:$("m_desc").value.trim(),price:$("m_price").value.trim(),from:$("m_from").value.trim()||"11:00",to:$("m_to").value.trim()||"14:00",days:$("m_days").value.trim()||"1-5",img:$("m_img").value.trim()};cfg.menuSheet=$("m_sheet").value.trim();cfg.season=$("f_season").value!=="0";cfg.hours={};for(let d=0;d<7;d++)cfg.hours[d]=$("h"+d).value.trim();cfg.hoursPad=Math.max(0,+$("f_hpad").value||0);cfg.hoursLabel=$("f_hlab").value!=="0";cfg.radio=$("f_radio").value;cfg.radioVol=Math.min(100,Math.max(0,+$("f_rvol").value||0))/100;cfg.langs=$("f_langs").value.split(",").map(x=>x.trim().toLowerCase()).filter(x=>UI[x]);cfg.langSec=+$("f_langsec").value||12;cfg.sbb=$("f_sbb").value.trim();
+  cfg.menu={title:$("m_title").value.trim(),desc:$("m_desc").value.trim(),price:$("m_price").value.trim(),from:$("m_from").value.trim()||"11:00",to:$("m_to").value.trim()||"14:00",days:$("m_days").value.trim()||"1-5",img:$("m_img").value.trim()};cfg.sheet=$("m_sheet").value.trim();delete cfg.menuSheet;cfg.sheetAllow=[...document.querySelectorAll("#perm input:checked")].map(i=>i.value);cfg.season=$("f_season").value!=="0";cfg.hours={};for(let d=0;d<7;d++)cfg.hours[d]=$("h"+d).value.trim();cfg.hoursPad=Math.max(0,+$("f_hpad").value||0);cfg.hoursLabel=$("f_hlab").value!=="0";cfg.radio=$("f_radio").value;cfg.radioVol=Math.min(100,Math.max(0,+$("f_rvol").value||0))/100;cfg.langs=$("f_langs").value.split(",").map(x=>x.trim().toLowerCase()).filter(x=>UI[x]);cfg.langSec=+$("f_langsec").value||12;cfg.sbb=$("f_sbb").value.trim();
   cfg.weather={place:$("f_wxp").value.trim(),lat:parseFloat($("f_wxlat").value),lon:parseFloat($("f_wxlon").value)};
   cfg.ticker=$("f_ticker").value;
 }
@@ -2924,8 +2968,8 @@ function openAdm(){fillAdmin();$("adm").style.display="block"}
 $("gear").onclick=openAdm;
 if(KID)$("gear").style.display="none";
 addEventListener("keydown",e=>{if(KID)return;if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")return;if(e.key==="a"||e.key==="A")openAdm();if(e.key==="Escape")$("adm").style.display="none"});
-$("b_close").onclick=()=>$("adm").style.display="none";
-$("b_save").onclick=()=>{readAdmin();save();applyAll();buildRadio();checkHours();menuKey="";loadSheet();checkMenu();seasonKind=null;startSeason();$("adm").style.display="none"};
+$("b_close").onclick=()=>{$("adm").style.display="none";loadSheet()};
+$("b_save").onclick=()=>{readAdmin();save();applyAll();buildRadio();checkHours();menuKey="";sheetRestore();loadSheet();checkMenu();seasonKind=null;startSeason();$("adm").style.display="none"};
 $("b_reset").onclick=e=>{const b=e.target;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Emin misiniz? Tekrar tıklayın";setTimeout(()=>{b.dataset.ok="";b.textContent="Örnek verilere dön"},4000);return}cfg=JSON.parse(JSON.stringify(DEMO));save();fillAdmin();applyAll()};
 $("b_export").onclick=()=>{readAdmin();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)],{type:"application/json"}));a.download="ekran-ayarlari.json";a.click()};
 $("b_import").onclick=()=>{const i=document.createElement("input");i.type="file";i.accept=".json";i.onchange=async()=>{try{cfg=Object.assign({},DEMO,JSON.parse(await i.files[0].text()));save();fillAdmin();applyAll()}catch(e){console.warn("Dosya okunamadı",e)}};i.click()};
