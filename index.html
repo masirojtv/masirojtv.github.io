@@ -2619,18 +2619,21 @@ function applyAll(){
   $("bname").textContent=cfg.name;document.title=(cfg.name||"")+" · Masiroj TV";$("slogan").textContent=cfg.slogan;
   $("logo").innerHTML=cfg.logo?`<img src="${esc(cfg.logo)}">`:esc((cfg.name||"?").trim()[0]||"?");$("logo").classList.toggle("wide",!!cfg.logo);
   $("tickin").textContent=cfg.ticker;$("tick").style.display=cfg.ticker?"flex":"none";
-  $("tickin").style.animationDuration=Math.max(20,(cfg.ticker||"").length/6)+"s";
+  tickSpeed();
   buildReviews();buildCamps();buildQRs();buildVideos();
   startLangs();buildSBB();buildWx();
 }
 
 /* ---------- 4 languages ---------- */
-let lTimer=null,lIdx=0;
+let lTimer=null,lIdx=0,LS=["de"];
+/* gleichmässige Laufschrift-Geschwindigkeit (px/s), unabhängig von der Textlänge */
+function tickSpeed(){const e=$("tickin");e.style.animationDuration=Math.max(10,e.scrollWidth/(+cfg.tickSpeed||140))+"s"}
 function startLangs(){
-  const ls=(cfg.langs||["de"]).filter(l=>UI[l]);if(!ls.length)ls.push("de");
+  const ls=(cfg.langs||["de"]).filter(l=>UI[l]);if(!ls.length)ls.push("de");LS=ls;
   $("langs").innerHTML=ls.length>1?ls.map(l=>`<i data-l="${l}">${l.toUpperCase()}</i>`).join(""):"";
   clearInterval(lTimer);lIdx=0;setLang(ls[0],true);
-  if(ls.length>1)lTimer=setInterval(()=>{lIdx=(lIdx+1)%ls.length;setLang(ls[lIdx])},Math.max(5,+cfg.langSec||12)*1000);
+  /* mit Laufschrift: Sprache wechselt genau dann, wenn die Laufschrift einmal durch ist (synchron) */
+  if(ls.length>1&&!cfg.ticker)lTimer=setInterval(()=>{lIdx=(lIdx+1)%ls.length;setLang(ls[lIdx])},Math.max(5,+cfg.langSec||12)*1000);
 }
 function setLang(l,instant){
   const st=$("stage");
@@ -2645,6 +2648,7 @@ function setLang(l,instant){
       const tg=s.querySelector(".tg"),h=s.querySelector("h2"),p=s.querySelector("p"),pr=s.querySelector(".pr");
       if(tg)tg.textContent=t[0]||c[0];if(h)h.textContent=t[1]||c[1];if(p)p.textContent=t[2]||c[2];if(pr)pr.textContent=t[3]||c[3]});
     $("qrs").querySelectorAll(".l").forEach((e,i)=>{const q=(cfg.qrs||[])[i];if(!q)return;const lab=(tr&&tr.qrs&&tr.qrs[i])||q[0];if(e.firstElementChild)e.firstElementChild.textContent=lab;else e.textContent=lab});
+    const tk=(tr&&tr.ticker)||cfg.ticker;if(tk&&$("tickin").textContent!==tk){$("tickin").textContent=tk;tickSpeed()}
     tick();renderSBB();
     st.classList.remove("fade");
   };
@@ -2652,7 +2656,7 @@ function setLang(l,instant){
   st.classList.add("fade");setTimeout(doIt,450);
 }
 /* ticker switches language only when a full pass ends */
-$("tickin").addEventListener("animationiteration",()=>{const tr=TR();const t=(tr&&tr.ticker)||cfg.ticker;if(t&&$("tickin").textContent!==t)$("tickin").textContent=t});
+$("tickin").addEventListener("animationiteration",()=>{if(LS.length>1){lIdx=(lIdx+1)%LS.length;setLang(LS[lIdx])}});
 
 /* ---------- SBB departures (transport.opendata.ch) ---------- */
 let sbbData=null,sbbTimer=null;
