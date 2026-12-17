@@ -2577,9 +2577,16 @@ async function buildReviews(){
   $("rsum").style.display="";
   $("rsum").innerHTML=`<b>${esc(Number(rating).toFixed(1))}</b><div><div class="st">${stars(rating)}</div><small>${esc(Number(count).toLocaleString("de-CH"))} <span data-t="gb">${esc(T("gb"))}</span>${cfg.sample?' · <span data-t="sample">'+esc(T("sample"))+'</span>':""}</small></div>`;
   const html=list.map(r=>`<div class="rv"><span class="gbadge">G Google</span><div class="st">${stars(r[0])}</div><p>“${esc(r[1])}”</p><span>${esc(r[2])}</span></div>`).join("");
-  const el=$("rlist");el.innerHTML=html+html;
-  cancelAnimationFrame(rAnim);let y=0,last=performance.now();
-  const step=t=>{const h=el.scrollHeight/2;y+=(t-last)*0.03;last=t;if(h&&y>=h)y-=h;el.style.transform=`translateY(${-y}px)`;rAnim=requestAnimationFrame(step)};
+  const el=$("rlist");cancelAnimationFrame(rAnim);el.style.transform="";el.innerHTML=html;
+  /* passt alles hinein: stehen lassen. Sonst: jede Bewertung oben anhalten (7 s), dann weich zur nächsten gleiten */
+  if(el.scrollHeight<=$("rwrap").clientHeight-20){el.style.paddingTop="24px";return}
+  el.style.paddingTop="";el.innerHTML=html+html;
+  const items=[...el.children],n=list.length;let i=0,y=0,from=0,to=0,t0=performance.now(),moving=false;
+  const step=t=>{
+    if(!moving&&t-t0>7000){moving=true;t0=t;from=y;i++;to=items[i].offsetTop}
+    if(moving){const k=Math.min(1,(t-t0)/1200),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;y=from+(to-from)*e;
+      if(k>=1){moving=false;t0=t;if(i>=n){i=0;y=0}}}
+    el.style.transform=`translateY(${-y+18}px)`;rAnim=requestAnimationFrame(step)};
   rAnim=requestAnimationFrame(step);
 }
 
@@ -2738,5 +2745,6 @@ $("f_vfiles").onchange=async e=>{for(const f of e.target.files)await vPut({id:Da
 /* keep the TV awake where supported */
 if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{});
 </script>
+<script>if("serviceWorker" in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(e=>console.warn("SW",e));</script>
 </body>
 </html>
