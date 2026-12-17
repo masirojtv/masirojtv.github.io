@@ -97,6 +97,76 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Se
 #menu .ms{font-size:110px;position:absolute;top:26px;right:30px}
 @keyframes mglow{50%{box-shadow:0 0 0 3px var(--accent),0 0 70px 0 var(--accent)}}
 #ccard.menuOn #cslides,#ccard.menuOn #dots{display:none}#ccard.menuOn #menu{display:flex}
+
+/* ---------- Themen: Schriften + lebendige Hintergründe (nur transform/opacity, leicht für TV-Boxen) ---------- */
+@font-face{font-family:'Playfair Display';font-weight:500 900;font-display:swap;src:url(fonts/PlayfairDisplay-500_900.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:500 700;font-display:swap;src:url(fonts/CormorantGaramond.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-weight:400 700;font-display:swap;src:url(fonts/Oswald-400_700.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:400 800;font-display:swap;src:url(fonts/BricolageGrotesque-400_800.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:400 800;font-display:swap;src:url(fonts/Montserrat-400_800.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:400 800;font-display:swap;src:url(fonts/DMSans-400_800.woff2) format('woff2')}
+@font-face{font-family:'Pacifico';font-weight:400;font-display:swap;src:url(fonts/Pacifico-400.woff2) format('woff2')}
+#stage{--fh:inherit;--fb:inherit;font-family:var(--fb)}
+#bname,.slide h2,#menu h2,.inv h3,#rsum b,#vph h3,#time{font-family:var(--fh)}
+#bgfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:none}
+#bgfx i{position:absolute;display:block;will-change:transform,opacity}
+#bgfx::before,#bgfx::after{content:"";position:absolute;inset:0}
+#bgfx::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.08;mix-blend-mode:overlay}
+#stage[data-theme]:not([data-theme=klassik]) #bgfx{display:block}
+/* Trattoria – warme Kerzenlicht-Bokeh, Serifenschrift */
+#stage[data-theme=trattoria]{--fh:'Playfair Display',Georgia,serif;--fb:'DM Sans',"Segoe UI",sans-serif}
+[data-theme=trattoria] #bname{font-weight:800;font-size:38px}
+[data-theme=trattoria] .slide h2,[data-theme=trattoria] #menu h2{font-weight:800;font-style:normal}
+[data-theme=trattoria] #bgfx i{left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 70%,#fff) 0,color-mix(in srgb,var(--accent) 35%,transparent) 30%,transparent 68%);opacity:0;animation:bok var(--d) ease-in-out var(--dl) infinite}
+@keyframes bok{0%{opacity:0;transform:translate(0,40px) scale(.8)}40%{opacity:.32}70%{opacity:.18}100%{opacity:0;transform:translate(var(--dx),-120px) scale(1.15)}}
+[data-theme=trattoria] .card{border:1px solid color-mix(in srgb,var(--accent) 28%,transparent)}
+[data-theme=trattoria] .title::before,[data-theme=trattoria] .title::after{content:"—";margin:0 12px;opacity:.6}
+/* Bistro – moderne Polarlicht-Farbflächen, grosse fette Schrift */
+#stage[data-theme=bistro]{--fh:'Bricolage Grotesque','DM Sans',sans-serif;--fb:'DM Sans',"Segoe UI",sans-serif}
+[data-theme=bistro] #bname{font-weight:800;letter-spacing:-.5px;font-size:38px}
+[data-theme=bistro] .slide h2,[data-theme=bistro] #menu h2{font-weight:800;letter-spacing:-1px}
+[data-theme=bistro] #bgfx i{width:1100px;height:1100px;border-radius:50%;opacity:.8;mix-blend-mode:screen;display:none}
+[data-theme=bistro] #bgfx i:nth-child(-n+3){display:block}
+[data-theme=bistro] #bgfx i:nth-child(1){left:-300px;top:-450px;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 60%,transparent),transparent 62%);animation:aur1 38s ease-in-out infinite alternate}
+[data-theme=bistro] #bgfx i:nth-child(2){right:-350px;top:-200px;background:radial-gradient(circle,color-mix(in srgb,var(--glow) 90%,#7a3cff 25%),transparent 62%);animation:aur2 46s ease-in-out infinite alternate}
+[data-theme=bistro] #bgfx i:nth-child(3){left:500px;bottom:-650px;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 35%,#ff3d6e 30%),transparent 62%);animation:aur3 52s ease-in-out infinite alternate}
+@keyframes aur1{to{transform:translate(520px,260px) scale(1.2)}}
+@keyframes aur2{to{transform:translate(-600px,300px) scale(.85)}}
+@keyframes aur3{to{transform:translate(-380px,-260px) scale(1.25)}}
+[data-theme=bistro] .card{background:linear-gradient(180deg,color-mix(in srgb,var(--panel2) 82%,transparent),color-mix(in srgb,var(--panel) 88%,transparent));border:1px solid rgba(255,255,255,.1)}
+/* Eleganz – Leinen-Struktur, langsamer Lichtstrahl, feine Serifen (Möbel, Mode, Schmuck) */
+#stage[data-theme=eleganz]{--fh:'Cormorant Garamond',Georgia,serif;--fb:'Montserrat',"Segoe UI",sans-serif}
+[data-theme=eleganz] #bname{font-weight:700;font-size:42px;letter-spacing:1px}
+[data-theme=eleganz] .slide h2,[data-theme=eleganz] #menu h2{font-weight:700;font-size:60px;letter-spacing:.5px}
+[data-theme=eleganz] #time{font-family:var(--fb);font-weight:600}
+[data-theme=eleganz] #rsum b{font-weight:700;font-size:56px}
+[data-theme=eleganz] .rv p{font-weight:400;font-size:21px}
+[data-theme=eleganz] .title{font-weight:600;letter-spacing:6px;font-size:14px}
+[data-theme=eleganz] .card{border-radius:10px;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+[data-theme=eleganz] #cslides,[data-theme=eleganz] #menu{border-radius:6px}
+[data-theme=eleganz] #bgfx::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 4px)}
+[data-theme=eleganz] #bgfx i{display:none}
+[data-theme=eleganz] #bgfx i:nth-child(1){display:block;top:-300px;left:-900px;width:700px;height:1700px;transform:rotate(18deg);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 16%,transparent),transparent);animation:beam 26s linear infinite}
+[data-theme=eleganz] #bgfx i:nth-child(2){display:block;inset:0;background:radial-gradient(ellipse at 50% -10%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 55%)}
+@keyframes beam{0%{transform:translateX(0) rotate(18deg)}60%,100%{transform:translateX(3400px) rotate(18deg)}}
+/* Motor – Carbon, Lichtkante, Tempo-Linien (Garage, Auto, Sport) */
+#stage[data-theme=motor]{--fh:'Oswald','Montserrat',sans-serif;--fb:'Montserrat',"Segoe UI",sans-serif}
+[data-theme=motor] #bname{text-transform:uppercase;letter-spacing:2px;font-weight:700;font-size:38px}
+[data-theme=motor] .slide h2,[data-theme=motor] #menu h2{text-transform:uppercase;font-weight:700;letter-spacing:1px;font-size:58px}
+[data-theme=motor] .title{font-family:var(--fh);font-size:20px;letter-spacing:5px}
+[data-theme=motor] #time{font-weight:600;letter-spacing:2px}
+[data-theme=motor] .card{border-radius:6px;border-top:3px solid var(--accent)}
+[data-theme=motor] #cslides,[data-theme=motor] #menu{border-radius:4px}
+[data-theme=motor] .slide .tg,[data-theme=motor] #menu .mt{border-radius:3px;transform:skewX(-12deg)}
+[data-theme=motor] #bgfx::before{opacity:.5;background:linear-gradient(27deg,#151515 5px,transparent 5px) 0 5px,linear-gradient(207deg,#151515 5px,transparent 5px) 10px 0,linear-gradient(27deg,#222 5px,transparent 5px) 0 10px,linear-gradient(207deg,#222 5px,transparent 5px) 10px 5px,linear-gradient(90deg,#1b1b1b 10px,transparent 10px),linear-gradient(#1d1d1d 25%,#1a1a1a 25%,#1a1a1a 50%,transparent 50%,transparent 75%,#242424 75%,#242424);background-size:20px 20px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000,transparent 75%)}
+[data-theme=motor] #bgfx i{left:0;top:var(--y);height:2px;width:var(--s);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 80%,#fff),transparent);opacity:0;animation:speed var(--d) linear var(--dl) infinite}
+@keyframes speed{0%{opacity:0;transform:translateX(2100px)}10%{opacity:.55}100%{opacity:0;transform:translateX(-900px)}}
+/* Frisch – Café, Bäckerei, Glacé: weiche Pastell-Blasen, Schreibschrift-Name */
+#stage[data-theme=frisch]{--fh:'Bricolage Grotesque','DM Sans',sans-serif;--fb:'DM Sans',"Segoe UI",sans-serif}
+[data-theme=frisch] #bname{font-family:'Pacifico',cursive;font-weight:400;font-size:40px;letter-spacing:0}
+[data-theme=frisch] .card{border-radius:40px}[data-theme=frisch] #cslides,[data-theme=frisch] #menu{border-radius:32px}
+[data-theme=frisch] #bgfx i{left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;opacity:.3;mix-blend-mode:screen;background:radial-gradient(circle at 35% 30%,var(--c) 0,color-mix(in srgb,var(--c) 50%,transparent) 38%,transparent 70%);animation:flo var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes flo{to{transform:translate(var(--dx),-80px) scale(1.1)}}
 /* Saison */
 #season{position:fixed;inset:0;pointer-events:none;z-index:30}
 #sbadge{position:fixed;left:50%;top:132px;transform:translateX(-50%);z-index:31;display:none;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);font-size:22px;font-weight:700;border:1px solid rgba(255,255,255,.15)}
@@ -138,6 +208,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Se
 <canvas id="season"></canvas><div id="sbadge"></div>
 <div id="closed"></div>
 <div id="stage">
+  <div id="bgfx"></div>
   <div id="hdr">
     <div id="logo"></div>
     <div><div id="bname"></div><div id="live"><i></i><span id="slogan" class="tr">Canlı yayında</span></div></div>
@@ -176,6 +247,16 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Se
     <div><label>Ana renk</label><input id="f_accent" type="color"></div>
     <div><label>Arka plan rengi</label><input id="f_bg" type="color"></div>
     <div><label>Kampanya geçiş süresi (sn)</label><input id="f_slide" type="number" min="3"></div>
+  </div>
+  <div class="row">
+    <div><label>Tasarım (arka plan + yazı tipi)</label><select id="f_theme">
+      <option value="klassik">Klasik – sade</option>
+      <option value="trattoria">Trattoria – sıcak mum ışığı, zarif yazı (restoran)</option>
+      <option value="bistro">Bistro – renkli kuzey ışığı, kalın modern yazı (kebap, burger, bar)</option>
+      <option value="eleganz">Eleganz – keten doku, ışık hüzmesi (mobilya, moda, kuaför)</option>
+      <option value="motor">Motor – karbon, hız çizgileri (oto galeri, garaj)</option>
+      <option value="frisch">Frisch – pastel baloncuklar, el yazısı isim (kafe, pastane)</option>
+    </select></div>
   </div>
   <h2>Videolar (orta alan)</h2>
   <div class="hint">MP4 dosyası yükleyin (cihaza kaydedilir) ya da her satıra bir adres yazın: MP4 bağlantısı veya YouTube Shorts bağlantısı.</div>
@@ -2686,7 +2767,18 @@ function buildQRs(){
     return `<div class="qr ${t==="rate"?"rate":t==="twint"?"twint":""}">${t==="rate"?'<div class="stars">★★★★★</div>':anyRate?'<div class="sp"></div>':""}<div class="box">${svg}</div><div class="l tr">${lab}</div></div>`}).join("");
 }
 
+/* ---------- Thema (Hintergrund + Schrift) ---------- */
+let themeOn=null;
+function applyTheme(){const t=(QS.get("theme")||cfg.theme||"klassik").toLowerCase();const st=$("stage");if(themeOn===t)return;themeOn=t;st.dataset.theme=t;
+  const fx=$("bgfx");fx.innerHTML="";if(t==="klassik")return;
+  const n={trattoria:16,bistro:3,eleganz:2,motor:9,frisch:12}[t]||0,R=(a,b)=>a+Math.random()*(b-a),PAST=["#ff5c8a","#ffc93c","#2ee6c0","#6b8cff","#ff8a3d"];
+  for(let i=0;i<n;i++){const e=document.createElement("i");
+    if(t==="trattoria")e.style.cssText=`--x:${R(-5,95)}%;--y:${R(10,95)}%;--s:${R(60,220)|0}px;--d:${R(14,26).toFixed(1)}s;--dl:-${R(0,26).toFixed(1)}s;--dx:${R(-80,80)|0}px`;
+    if(t==="motor")e.style.cssText=`--y:${R(4,96)}%;--s:${R(240,700)|0}px;--d:${R(3.5,7).toFixed(1)}s;--dl:-${R(0,7).toFixed(1)}s`;
+    if(t==="frisch")e.style.cssText=`--x:${R(-5,92)}%;--y:${R(0,90)}%;--s:${R(120,380)|0}px;--d:${R(16,30).toFixed(1)}s;--dl:-${R(0,30).toFixed(1)}s;--dx:${R(-90,90)|0}px;--c:${PAST[i%5]}`;
+    fx.appendChild(e)}}
 function applyAll(){
+  applyTheme();
   document.documentElement.style.setProperty("--accent",cfg.accent);
   document.documentElement.style.setProperty("--bg",cfg.bg);
   for(const k of ["panel","panel2","glow"])if(cfg[k])document.documentElement.style.setProperty("--"+k,cfg[k]);
@@ -2943,7 +3035,7 @@ setInterval(()=>{if(cfg.reviewsUrl)buildReviews()},30*60*1000);
 const lines=t=>t.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>s.split("|").map(x=>x.trim()));
 function sheetRestore(){if(camps0!==null){cfg.camps=camps0;cfg.ticker=ticker0;cfg.tr=tr0;cfg.hours=hours0;cfg.radio=radio0;camps0=null;sheetApplied=""}}
 async function fillAdmin(){sheetRestore();
-  $("f_name").value=cfg.name;$("f_slogan").value=cfg.slogan;$("f_logo").value=cfg.logo;$("f_accent").value=cfg.accent;$("f_bg").value=cfg.bg;$("f_slide").value=cfg.slideSec;
+  $("f_name").value=cfg.name;$("f_slogan").value=cfg.slogan;$("f_logo").value=cfg.logo;$("f_accent").value=cfg.accent;$("f_bg").value=cfg.bg;$("f_slide").value=cfg.slideSec;$("f_theme").value=cfg.theme||"klassik";
   $("f_vurls").value=(cfg.videos||[]).join("\n");$("f_rating").value=cfg.rating;$("f_rcount").value=cfg.ratingCount;$("f_rurl").value=cfg.reviewsUrl||"";
   $("f_reviews").value=cfg.reviews.map(r=>r.join(" | ")).join("\n");$("f_camps").value=cfg.camps.map(r=>r.join(" | ")).join("\n");
   $("f_qrs").value=cfg.qrs.map(r=>r.join(" | ")).join("\n");$("f_ticker").value=cfg.ticker;
@@ -2955,7 +3047,7 @@ async function fillAdmin(){sheetRestore();
   $("vlist").querySelectorAll("button").forEach(b=>b.onclick=async()=>{await vDel(+b.dataset.id);fillAdmin();buildVideos()});
 }
 function readAdmin(){
-  cfg.name=$("f_name").value;cfg.slogan=$("f_slogan").value;cfg.logo=$("f_logo").value.trim();cfg.accent=$("f_accent").value;cfg.bg=$("f_bg").value;cfg.slideSec=+$("f_slide").value||8;
+  cfg.name=$("f_name").value;cfg.slogan=$("f_slogan").value;cfg.logo=$("f_logo").value.trim();cfg.accent=$("f_accent").value;cfg.bg=$("f_bg").value;cfg.slideSec=+$("f_slide").value||8;cfg.theme=$("f_theme").value;
   cfg.videos=$("f_vurls").value.split("\n").map(s=>s.trim()).filter(Boolean);
   cfg.rating=+$("f_rating").value||0;cfg.ratingCount=+$("f_rcount").value||0;cfg.reviewsUrl=$("f_rurl").value.trim();
   cfg.reviews=lines($("f_reviews").value).map(r=>[+r[0]||5,r[1]||"",r[2]||""]);

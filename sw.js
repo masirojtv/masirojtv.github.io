@@ -49,6 +49,6 @@ async function page(req) {
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
-  if (/\/(v|img)\//.test(u.pathname)) e.respondWith(media(e.request));
+  if (/\/(v|img|fonts)\//.test(u.pathname)) e.respondWith(media(e.request));
   else e.respondWith(page(e.request));
 });

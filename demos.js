@@ -1,7 +1,7 @@
 /* Masiroj TV – Demo-Konfigurationen pro Branche. Aufruf: index.html?d=restaurant | moebel | auto | mrgastro */
 const DEMOS={};
 DEMOS.mrgastro={
- name:"M&R Gastro Schweiz",slogan:"Von der Idee zur Vision · Showroom Gretzenbach",logo:"img/logo.png",accent:"#c9a96e",bg:"#0a0a0b",panel:"#141415",panel2:"#1c1c1e",glow:"#2a2622",slideSec:7,
+ name:"M&R Gastro Schweiz",theme:"bistro",slogan:"Von der Idee zur Vision · Showroom Gretzenbach",logo:"img/logo.png",accent:"#c9a96e",bg:"#0a0a0b",panel:"#141415",panel2:"#1c1c1e",glow:"#2a2622",slideSec:7,
  videos:["v/mrg1.mp4","v/mrg2.mp4","v/mrg3.mp4","v/mrg4.mp4","v/mrg5.mp4","v/mrg6.mp4"],
  rating:4.4,ratingCount:27,reviewsUrl:"",
  reviews:[
@@ -40,7 +40,7 @@ DEMOS.mrgastro={
 
 /* ================= RESTAURANT ================= */
 DEMOS.restaurant={
- sector:"Restaurant",name:"La Trattoria",slogan:"Cucina italiana · Olten",logo:"",accent:"#e2a64b",bg:"#0d0907",panel:"#1a120d",panel2:"#231811",glow:"#3a2414",radio:"rsp",slideSec:7,sample:true,
+ sector:"Restaurant",name:"La Trattoria",theme:"trattoria",slogan:"Cucina italiana · Olten",logo:"",accent:"#e2a64b",bg:"#0d0907",panel:"#1a120d",panel2:"#231811",glow:"#3a2414",radio:"rsp",slideSec:7,sample:true,
  videos:["v/mrg5.mp4","v/mrg4.mp4","v/mrg3.mp4","v/mrg6.mp4"],
  rating:4.7,ratingCount:312,reviewsUrl:"",
  reviews:[
@@ -76,7 +76,7 @@ DEMOS.restaurant={
 
 /* ================= MÖBEL ================= */
 DEMOS.moebel={
- sector:"Möbel",name:"Herdem Möbel",slogan:"Möbel & Wohnideen · Bahnhofstrasse 3, Dietlikon",logo:"",accent:"#d9b38c",bg:"#0b0c0d",panel:"#16181a",panel2:"#1e2124",glow:"#2b2a26",slideSec:7,photoCover:true,
+ sector:"Möbel",name:"Herdem Möbel",theme:"eleganz",slogan:"Möbel & Wohnideen · Bahnhofstrasse 3, Dietlikon",logo:"",accent:"#d9b38c",bg:"#0b0c0d",panel:"#16181a",panel2:"#1e2124",glow:"#2b2a26",slideSec:7,photoCover:true,
  videos:["v/hm1.mp4","v/hm2.mp4","v/hm3.mp4","v/hm4.mp4"],
  rating:0,ratingCount:0,reviewsUrl:"",reviews:[],reviewInvite:"https://www.google.com/maps/search/?api=1&query=Herdem%20M%C3%B6bel%20Dietlikon",
  camps:[
@@ -105,7 +105,7 @@ DEMOS.moebel={
 
 /* ================= AUTO ================= */
 DEMOS.auto={
- sector:"Auto",name:"Mittelland Auto AG",slogan:"Premium Fahrzeuge · Oltnerstrasse 24, Gretzenbach",logo:"",accent:"#4fb3ff",bg:"#06090d",panel:"#0f151c",panel2:"#151d27",glow:"#10243a",slideSec:7,photoCover:true,
+ sector:"Auto",name:"Mittelland Auto AG",theme:"motor",slogan:"Premium Fahrzeuge · Oltnerstrasse 24, Gretzenbach",logo:"",accent:"#4fb3ff",bg:"#06090d",panel:"#0f151c",panel2:"#151d27",glow:"#10243a",slideSec:7,photoCover:true,
  videos:["v/ma1.mp4","v/ma3.mp4","v/ma2.mp4"],
  rating:4.5,ratingCount:50,reviewsUrl:"",
  reviews:[
