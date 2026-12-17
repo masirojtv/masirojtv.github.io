@@ -76,72 +76,65 @@ DEMOS.restaurant={
 
 /* ================= MÖBEL ================= */
 DEMOS.moebel={
- sector:"Möbel",name:"Wohnwelt Demo",slogan:"Möbel & Wohnideen · Ausstellung auf 3'000 m²",logo:"",accent:"#d9b38c",bg:"#0b0c0d",panel:"#16181a",panel2:"#1e2124",glow:"#2b2a26",slideSec:7,sample:true,
- videos:[],vph:{em:"🛋️",h:"Ihr Imagefilm hier",p:"Produziert von Masiroj Produktion"},
- rating:4.6,ratingCount:184,reviewsUrl:"",
- reviews:[
-  [5,"Grosse Auswahl und eine sehr kompetente Beratung. Das Sofa wurde pünktlich geliefert und perfekt montiert.","Beispiel · Daniela S."],
-  [5,"Wir haben unser ganzes Wohnzimmer hier eingerichtet. Faire Preise und ein freundliches Team.","Beispiel · Patrick H."],
-  [5,"Die Ausstellung ist wunderschön, man bekommt viele Ideen. Lieferung und Montage waren kostenlos.","Beispiel · Nina F."],
-  [4,"Gute Qualität, das Boxspringbett ist sehr bequem. Lieferzeit etwas lang, aber es hat sich gelohnt.","Beispiel · Reto W."]
- ],
+ sector:"Möbel",name:"Herdem Möbel",slogan:"Möbel & Wohnideen · Bahnhofstrasse 3, Dietlikon",logo:"",accent:"#d9b38c",bg:"#0b0c0d",panel:"#16181a",panel2:"#1e2124",glow:"#2b2a26",slideSec:7,
+ videos:["v/hm1.mp4","v/hm2.mp4","v/hm3.mp4","v/hm4.mp4"],
+ rating:0,ratingCount:0,reviewsUrl:"",reviews:[],reviewInvite:"https://www.google.com/maps/search/?api=1&query=Herdem%20M%C3%B6bel%20Dietlikon",
  camps:[
-  ["Aktion −20 %","Ecksofa Lugano","Stoff, 3 Farben, Schlaffunktion · statt CHF 2'490.–","CHF 1'990.–","🛋️","#3b3024","#8c6d4f"],
-  ["Neu","Boxspringbett Davos","180 × 200 cm, inkl. Topper","CHF 1'690.–","🛏️","#1f2a36","#4b6a88"],
-  ["Massivholz","Esstisch Eiche","Schweizer Schreinerqualität, ausziehbar","ab CHF 1'290.–","🪵","#3a2a17","#9a6b35"],
-  ["Service","Lieferung & Montage gratis","Ab einem Einkauf von CHF 500.–","","🚚","#1d3b2a","#2e8b57"],
-  ["Finanzierung","0 % Teilzahlung","Bis 24 Monate, ohne Zusatzkosten","","💳","#2a1f3d","#6c4fa3"]
+  ["Beispiel · Aktion","Ecksofa Lugano","Stoff, 3 Farben, Schlaffunktion · statt CHF 2'490.–","CHF 1'990.–","🛋️","#3b3024","#8c6d4f"],
+  ["Beispiel · Neu","Boxspringbett Davos","180 × 200 cm, inkl. Topper","CHF 1'690.–","🛏️","#1f2a36","#4b6a88"],
+  ["Beispiel · Massivholz","Esstisch Eiche","Schweizer Schreinerqualität, ausziehbar","ab CHF 1'290.–","🪵","#3a2a17","#9a6b35"],
+  ["Beispiel · Service","Lieferung & Montage gratis","Ab einem Einkauf von CHF 500.–","","🚚","#1d3b2a","#2e8b57"],
+  ["Beispiel · Finanzierung","0 % Teilzahlung","Bis 24 Monate, ohne Zusatzkosten","","💳","#2a1f3d","#6c4fa3"]
  ],
- qrs:[["Bewerten Sie uns","https://masirojtv.github.io/demos.html","rate"],["Online-Shop","https://masirojtv.github.io/demos.html"],["Beratungstermin","https://masirojtv.github.io/demos.html"],["Route","https://masirojtv.github.io/demos.html"]],
+ qrs:[["Website","https://herdemmobel.ch"],["Anrufen","tel:+41798609693"],["Route","https://www.google.com/maps/dir/?api=1&destination=Bahnhofstrasse%203%2C%208305%20Dietlikon"]],
  langs:["de","fr","it","en"],langSec:12,
- sbb:"Olten",weather:{place:"Olten",lat:47.35,lon:7.903},
+ sbb:"Dietlikon",weather:{place:"Dietlikon",lat:47.418,lon:8.618},
  ui:{de:{camp:"Aktuelle Angebote"},fr:{camp:"Offres actuelles"},it:{camp:"Offerte attuali"},en:{camp:"Current offers"}},
- ticker:"Öffnungszeiten: Mo–Fr 9:00–18:30, Sa 9:00–17:00  •  Gratis Parkplätze vor dem Haus  •  Lieferung und Montage in der ganzen Schweiz  •  Kinderspielecke in der Ausstellung",
+ ticker:"Herdem Möbel  •  Bahnhofstrasse 3, 8305 Dietlikon  •  Tel. +41 79 860 96 93  •  herdemmobel.ch  •  Sofas, Betten, Esstische und mehr",
  tr:{
-  fr:{slogan:"Meubles & idées déco · exposition de 3'000 m²",ticker:"Horaires : lu–ve 9:00–18:30, sa 9:00–17:00  •  Parking gratuit  •  Livraison et montage dans toute la Suisse  •  Coin jeux pour enfants",
-   camps:[["Action −20 %","Canapé d'angle Lugano","Tissu, 3 coloris, couchage · au lieu de CHF 2'490.–"],["Nouveau","Lit boxspring Davos","180 × 200 cm, surmatelas inclus"],["Bois massif","Table à manger chêne","Qualité d'ébéniste suisse, extensible"],["Service","Livraison & montage offerts","Dès CHF 500.– d'achat"],["Financement","Paiement échelonné 0 %","Jusqu'à 24 mois, sans frais"]],
-   qrs:["Évaluez-nous","Boutique en ligne","Rendez-vous","Itinéraire"]},
-  it:{slogan:"Mobili & idee d'arredo · esposizione di 3'000 m²",ticker:"Orari: lu–ve 9:00–18:30, sa 9:00–17:00  •  Parcheggio gratuito  •  Consegna e montaggio in tutta la Svizzera  •  Angolo giochi per bambini",
-   camps:[["Azione −20 %","Divano angolare Lugano","Tessuto, 3 colori, funzione letto · invece di CHF 2'490.–"],["Novità","Letto boxspring Davos","180 × 200 cm, topper incluso"],["Legno massello","Tavolo da pranzo rovere","Qualità artigianale svizzera, allungabile"],["Servizio","Consegna e montaggio gratis","Da CHF 500.– di acquisto"],["Finanziamento","Rate allo 0 %","Fino a 24 mesi, senza costi"]],
-   qrs:["Valutateci","Shop online","Appuntamento","Percorso"]},
-  en:{slogan:"Furniture & interior ideas · 3,000 m² showroom",ticker:"Open Mon–Fri 9:00–18:30, Sat 9:00–17:00  •  Free parking  •  Delivery and assembly across Switzerland  •  Kids' play corner",
-   camps:[["Sale −20%","Corner sofa Lugano","Fabric, 3 colours, sleeper · was CHF 2,490"],["New","Box-spring bed Davos","180 × 200 cm, topper included"],["Solid wood","Oak dining table","Swiss joinery quality, extendable"],["Service","Free delivery & assembly","On orders over CHF 500"],["Financing","0% instalments","Up to 24 months, no extra cost"]],
-   qrs:["Rate us","Online shop","Book advice","Directions"]}
+  fr:{slogan:"Meubles & idées déco · Bahnhofstrasse 3, Dietlikon",ticker:"Herdem Möbel  •  Bahnhofstrasse 3, 8305 Dietlikon  •  Tél. +41 79 860 96 93  •  herdemmobel.ch  •  Canapés, lits, tables et plus",
+   camps:[["Exemple · Action","Canapé d'angle Lugano","Tissu, 3 coloris, couchage · au lieu de CHF 2'490.–"],["Exemple · Nouveau","Lit boxspring Davos","180 × 200 cm, surmatelas inclus"],["Exemple · Bois massif","Table à manger chêne","Qualité d'ébéniste suisse, extensible"],["Exemple · Service","Livraison & montage offerts","Dès CHF 500.– d'achat"],["Exemple · Financement","Paiement échelonné 0 %","Jusqu'à 24 mois, sans frais"]],
+   qrs:["Site web","Appeler","Itinéraire"]},
+  it:{slogan:"Mobili & idee d'arredo · Bahnhofstrasse 3, Dietlikon",ticker:"Herdem Möbel  •  Bahnhofstrasse 3, 8305 Dietlikon  •  Tel. +41 79 860 96 93  •  herdemmobel.ch  •  Divani, letti, tavoli e altro",
+   camps:[["Esempio · Azione","Divano angolare Lugano","Tessuto, 3 colori, funzione letto · invece di CHF 2'490.–"],["Esempio · Novità","Letto boxspring Davos","180 × 200 cm, topper incluso"],["Esempio · Legno massello","Tavolo da pranzo rovere","Qualità artigianale svizzera, allungabile"],["Esempio · Servizio","Consegna e montaggio gratis","Da CHF 500.– di acquisto"],["Esempio · Finanziamento","Rate allo 0 %","Fino a 24 mesi, senza costi"]],
+   qrs:["Sito web","Chiama","Percorso"]},
+  en:{slogan:"Furniture & interior ideas · Bahnhofstrasse 3, Dietlikon",ticker:"Herdem Möbel  •  Bahnhofstrasse 3, 8305 Dietlikon  •  Phone +41 79 860 96 93  •  herdemmobel.ch  •  Sofas, beds, dining tables and more",
+   camps:[["Example · Sale","Corner sofa Lugano","Fabric, 3 colours, sleeper · was CHF 2,490"],["Example · New","Box-spring bed Davos","180 × 200 cm, topper included"],["Example · Solid wood","Oak dining table","Swiss joinery quality, extendable"],["Example · Service","Free delivery & assembly","On orders over CHF 500"],["Example · Financing","0% instalments","Up to 24 months, no extra cost"]],
+   qrs:["Website","Call us","Directions"]}
  }
 };
 
 /* ================= AUTO ================= */
 DEMOS.auto={
- sector:"Auto",name:"AutoCenter Demo",slogan:"Occasionen · Service · Reifen",logo:"",accent:"#4fb3ff",bg:"#06090d",panel:"#0f151c",panel2:"#151d27",glow:"#10243a",slideSec:7,sample:true,
- videos:[],vph:{em:"🚗",h:"Ihr Fahrzeugvideo hier",p:"Produziert von Masiroj Produktion"},
- rating:4.8,ratingCount:226,reviewsUrl:"",
+ sector:"Auto",name:"Mittelland Auto AG",slogan:"Premium Fahrzeuge · Oltnerstrasse 24, Gretzenbach",logo:"",accent:"#4fb3ff",bg:"#06090d",panel:"#0f151c",panel2:"#151d27",glow:"#10243a",slideSec:7,
+ videos:["v/ma1.mp4","v/ma3.mp4","v/ma2.mp4"],
+ rating:4.5,ratingCount:50,reviewsUrl:"",
  reviews:[
-  [5,"Sehr ehrliche Beratung beim Autokauf. Das Fahrzeug war top gepflegt und frisch ab MFK.","Beispiel · Luca P."],
-  [5,"Schneller Reifenwechsel ohne Wartezeit, faire Preise. Immer wieder gerne!","Beispiel · Sabrina T."],
-  [5,"Eintausch meines alten Autos war unkompliziert, guter Preis. Sehr professionelles Team.","Beispiel · Adrian G."],
-  [4,"Service gut und pünktlich erledigt. Ersatzwagen war auch kein Problem.","Beispiel · Monika L."]
+  [5,"Sehr gute Erfahrung mit Mittelland Auto! Die Zusammenarbeit war von Anfang an professionell, unkompliziert und zuverlässig. Freundliche Kommunikation, schnelle Abwicklung und ein rundum guter Service. Wir sind sehr zufrieden und können Mittelland Auto jederzeit weiterempfehlen. Vielen Dank für die tolle Zusammenarbeit!","Autowelt Tom"],
+  [5,"Ich habe bei Mittelland Auto meinen Mercedes E63S gekauft und bin rundum begeistert. Mein Verkäufer Vedran war von Anfang an extrem freundlich, professionell und ist auf all meine Wünsche eingegangen. …","Vildan B."],
+  [5,"Wir wurden herzlich empfangen und sehr gut beraten. Wir sind sehr zufrieden mit unserem Auto das wir beim Herr Palangetic gekauft haben. …","Ramaj N."]
  ],
  camps:[
-  ["Occasion","VW Golf 8 GTI","2022 · 28'000 km · Automat · ab MFK","CHF 34'900.–","🚗","#0f2741","#2f6fae"],
-  ["4x4","Škoda Octavia Combi","2021 · 61'000 km · Allrad · Garantie","CHF 23'500.–","🚙","#13301f","#2e7d4f"],
-  ["Elektro","Tesla Model 3 Long Range","2023 · 19'000 km · Autopilot","CHF 36'800.–","⚡","#2b2b2b","#5a5a5a"],
-  ["Service","Reifenwechsel","Inkl. Einlagerung · Termin in 2 Minuten online","CHF 49.–","🛞","#3a1414","#a83232"],
-  ["Eintausch","Wir kaufen Ihr Auto","Gratis-Bewertung vor Ort, sofort Bargeld","","🔑","#2a2410","#a08a2c"]
+  ["Beispiel · Occasion","VW Golf 8 GTI","2022 · 28'000 km · Automat · ab MFK","CHF 34'900.–","🚗","#0f2741","#2f6fae"],
+  ["Beispiel · 4x4","Škoda Octavia Combi","2021 · 61'000 km · Allrad · Garantie","CHF 23'500.–","🚙","#13301f","#2e7d4f"],
+  ["Beispiel · Elektro","Tesla Model 3 Long Range","2023 · 19'000 km · Autopilot","CHF 36'800.–","⚡","#2b2b2b","#5a5a5a"],
+  ["Beispiel · Service","Reifenwechsel","Inkl. Einlagerung · Termin online","CHF 49.–","🛞","#3a1414","#a83232"],
+  ["Beispiel · Eintausch","Wir kaufen Ihr Auto","Gratis-Bewertung vor Ort, sofort Bargeld","","🔑","#2a2410","#a08a2c"]
  ],
- qrs:[["Bewerten Sie uns","https://masirojtv.github.io/demos.html","rate"],["Probefahrt","https://masirojtv.github.io/demos.html"],["Alle Fahrzeuge","https://masirojtv.github.io/demos.html"],["Service-Termin","https://masirojtv.github.io/demos.html"]],
+ qrs:[["Bewerten Sie uns","https://www.google.com/maps/search/?api=1&query=Mittelland%20Auto%20AG%20Gretzenbach","rate"],["Alle Fahrzeuge","https://www.mittellandauto.ch"],["Anrufen","tel:+41622911133"],["Route","https://www.google.com/maps/dir/?api=1&destination=Oltnerstrasse%2024%2C%205014%20Gretzenbach"]],
  langs:["de","fr","it","en"],langSec:12,
- sbb:"Olten",weather:{place:"Olten",lat:47.35,lon:7.903},
+ sbb:"Schönenwerd SO",weather:{place:"Gretzenbach",lat:47.36,lon:7.997},
  ui:{de:{camp:"Fahrzeuge & Angebote"},fr:{camp:"Véhicules & offres"},it:{camp:"Veicoli & offerte"},en:{camp:"Vehicles & offers"}},
- ticker:"Öffnungszeiten: Mo–Fr 7:30–18:00, Sa 8:00–12:00  •  Alle Occasionen ab MFK mit 12 Monaten Garantie  •  Eintausch und Finanzierung möglich  •  Pannendienst 24/7",
+ ticker:"Mittelland Auto AG  •  Oltnerstrasse 24, 5014 Gretzenbach  •  Tel. +41 62 291 11 33  •  mittellandauto.ch  •  Premium Fahrzeuge  •  Anfrage jederzeit willkommen",
  tr:{
-  fr:{slogan:"Occasions · Service · Pneus",ticker:"Horaires : lu–ve 7:30–18:00, sa 8:00–12:00  •  Toutes les occasions expertisées, 12 mois de garantie  •  Reprise et financement possibles  •  Dépannage 24/7",
-   camps:[["Occasion","VW Golf 8 GTI","2022 · 28'000 km · automatique · expertisée"],["4x4","Škoda Octavia Combi","2021 · 61'000 km · 4x4 · garantie"],["Électrique","Tesla Model 3 Long Range","2023 · 19'000 km · Autopilot"],["Service","Changement de pneus","Stockage inclus · rendez-vous en ligne en 2 minutes"],["Reprise","Nous achetons votre voiture","Estimation gratuite, paiement immédiat"]],
-   qrs:["Évaluez-nous","Essai","Tous les véhicules","Rendez-vous"]},
-  it:{slogan:"Occasioni · Servizio · Pneumatici",ticker:"Orari: lu–ve 7:30–18:00, sa 8:00–12:00  •  Tutte le occasioni collaudate, 12 mesi di garanzia  •  Permuta e finanziamento possibili  •  Soccorso stradale 24/7",
-   camps:[["Occasione","VW Golf 8 GTI","2022 · 28'000 km · automatica · collaudata"],["4x4","Škoda Octavia Combi","2021 · 61'000 km · trazione integrale · garanzia"],["Elettrica","Tesla Model 3 Long Range","2023 · 19'000 km · Autopilot"],["Servizio","Cambio gomme","Deposito incluso · appuntamento online in 2 minuti"],["Permuta","Compriamo la sua auto","Valutazione gratuita, pagamento immediato"]],
-   qrs:["Valutateci","Prova su strada","Tutti i veicoli","Appuntamento"]},
-  en:{slogan:"Used cars · Service · Tyres",ticker:"Open Mon–Fri 7:30–18:00, Sat 8:00–12:00  •  All used cars inspected, 12-month warranty  •  Trade-in and financing available  •  24/7 breakdown service",
-   camps:[["Used car","VW Golf 8 GTI","2022 · 28,000 km · automatic · inspected"],["4x4","Škoda Octavia Combi","2021 · 61,000 km · AWD · warranty"],["Electric","Tesla Model 3 Long Range","2023 · 19,000 km · Autopilot"],["Service","Tyre change","Storage included · book online in 2 minutes"],["Trade-in","We buy your car","Free valuation, instant payment"]],
-   qrs:["Rate us","Test drive","All vehicles","Book service"]}
+  fr:{slogan:"Véhicules premium · Oltnerstrasse 24, Gretzenbach",ticker:"Mittelland Auto AG  •  Oltnerstrasse 24, 5014 Gretzenbach  •  Tél. +41 62 291 11 33  •  mittellandauto.ch  •  Véhicules premium",
+   camps:[["Exemple · Occasion","VW Golf 8 GTI","2022 · 28'000 km · automatique · expertisée"],["Exemple · 4x4","Škoda Octavia Combi","2021 · 61'000 km · 4x4 · garantie"],["Exemple · Électrique","Tesla Model 3 Long Range","2023 · 19'000 km · Autopilot"],["Exemple · Service","Changement de pneus","Stockage inclus · rendez-vous en ligne en 2 minutes"],["Exemple · Reprise","Nous achetons votre voiture","Estimation gratuite, paiement immédiat"]],
+   qrs:["Évaluez-nous","Tous les véhicules","Appeler","Itinéraire"]},
+  it:{slogan:"Veicoli premium · Oltnerstrasse 24, Gretzenbach",ticker:"Mittelland Auto AG  •  Oltnerstrasse 24, 5014 Gretzenbach  •  Tel. +41 62 291 11 33  •  mittellandauto.ch  •  Veicoli premium",
+   camps:[["Esempio · Occasione","VW Golf 8 GTI","2022 · 28'000 km · automatica · collaudata"],["Esempio · 4x4","Škoda Octavia Combi","2021 · 61'000 km · trazione integrale · garanzia"],["Esempio · Elettrica","Tesla Model 3 Long Range","2023 · 19'000 km · Autopilot"],["Esempio · Servizio","Cambio gomme","Deposito incluso · appuntamento online in 2 minuti"],["Esempio · Permuta","Compriamo la sua auto","Valutazione gratuita, pagamento immediato"]],
+   qrs:["Valutateci","Tutti i veicoli","Chiama","Percorso"]},
+  en:{slogan:"Premium vehicles · Oltnerstrasse 24, Gretzenbach",ticker:"Mittelland Auto AG  •  Oltnerstrasse 24, 5014 Gretzenbach  •  Phone +41 62 291 11 33  •  mittellandauto.ch  •  Premium vehicles",
+   camps:[["Example · Used car","VW Golf 8 GTI","2022 · 28,000 km · automatic · inspected"],["Example · 4x4","Škoda Octavia Combi","2021 · 61,000 km · AWD · warranty"],["Example · Electric","Tesla Model 3 Long Range","2023 · 19,000 km · Autopilot"],["Example · Service","Tyre change","Storage included · book online in 2 minutes"],["Example · Trade-in","We buy your car","Free valuation, instant payment"]],
+   qrs:["Rate us","All vehicles","Call us","Directions"]}
  }
 };

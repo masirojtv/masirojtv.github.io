@@ -49,6 +49,8 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Se
 .rv .st{color:var(--accent);font-size:20px;letter-spacing:3px}
 .rv p{font-size:22px;line-height:1.45;margin:8px 0 10px}
 .rv span{color:var(--muted);font-size:17px}
+.inv{text-align:center;padding-top:40px}.inv .st{color:var(--accent);font-size:44px;letter-spacing:8px}.inv h3{font-size:44px;margin:18px 20px 30px;line-height:1.15}
+.inv .qb{width:300px;height:300px;margin:0 auto;background:#fff;border-radius:24px;padding:18px;box-shadow:0 0 0 6px var(--accent),0 0 60px rgba(255,200,80,.3)}.inv .qb svg{width:100%;height:100%;display:block}.inv p{font-size:24px;color:var(--muted);margin-top:28px}
 .gbadge{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);float:right}
 /* video */
 #vcard{border-radius:32px;background:#000}
@@ -2489,10 +2491,10 @@ const DID=(new URLSearchParams(location.search).get("d")||"mrgastro").toLowerCas
 const DEMO=DEMOS[DID]||DEMOS.mrgastro;
 const KEY="tvscreen.cfg."+DID+".v3";
 const UI={
- de:{rev:"Das sagen unsere Kunden",camp:"Aus unserem Sortiment",gb:"Google-Bewertungen",sample:"Beispieldaten",trains:"Nächste Züge ab",pl:"Gl.",loc:"de-CH",now:"jetzt"},
- fr:{rev:"Ce que disent nos clients",camp:"Notre assortiment",gb:"avis Google",sample:"données d'exemple",trains:"Prochains trains depuis",pl:"Voie",loc:"fr-CH",now:"maint."},
- it:{rev:"Cosa dicono i nostri clienti",camp:"Il nostro assortimento",gb:"recensioni Google",sample:"dati di esempio",trains:"Prossimi treni da",pl:"Bin.",loc:"it-CH",now:"ora"},
- en:{rev:"What our customers say",camp:"From our range",gb:"Google reviews",sample:"sample data",trains:"Next trains from",pl:"Pl.",loc:"en-GB",now:"now"}
+ de:{rev:"Das sagen unsere Kunden",camp:"Aus unserem Sortiment",gb:"Google-Bewertungen",inv1:"Waren Sie zufrieden? Bewerten Sie uns auf Google",inv2:"Kamera öffnen, QR-Code scannen – danke!",sample:"Beispieldaten",trains:"Nächste Züge ab",pl:"Gl.",loc:"de-CH",now:"jetzt"},
+ fr:{rev:"Ce que disent nos clients",camp:"Notre assortiment",gb:"avis Google",inv1:"Satisfait ? Laissez-nous un avis Google",inv2:"Ouvrez l’appareil photo, scannez le code – merci !",sample:"données d'exemple",trains:"Prochains trains depuis",pl:"Voie",loc:"fr-CH",now:"maint."},
+ it:{rev:"Cosa dicono i nostri clienti",camp:"Il nostro assortimento",gb:"recensioni Google",inv1:"Soddisfatti? Lasciateci una recensione su Google",inv2:"Aprite la fotocamera, scansionate il codice – grazie!",sample:"dati di esempio",trains:"Prossimi treni da",pl:"Bin.",loc:"it-CH",now:"ora"},
+ en:{rev:"What our customers say",camp:"From our range",gb:"Google reviews",inv1:"Happy with us? Rate us on Google",inv2:"Open your camera, scan the code – thank you!",sample:"sample data",trains:"Next trains from",pl:"Pl.",loc:"en-GB",now:"now"}
 };
 let lang="de";
 const T=k=>(cfg.ui&&cfg.ui[lang]&&cfg.ui[lang][k])||(UI[lang]||UI.de)[k];
@@ -2557,6 +2559,10 @@ async function buildReviews(){
   let list=cfg.reviews,rating=cfg.rating,count=cfg.ratingCount;
   if(cfg.reviewsUrl){try{const j=await (await fetch(cfg.reviewsUrl,{cache:"no-store"})).json();if(j.reviews){list=j.reviews.map(r=>[r.rating,r.text,r.author]);rating=j.rating??rating;count=j.count??count}}catch(e){console.warn("yorumlar alınamadı",e)}}
   list=(list||[]).filter(r=>+r[0]>=4);
+  if(!list.length&&cfg.reviewInvite){cancelAnimationFrame(rAnim);$("rsum").style.display="none";$("rlist").style.transform="";
+    let svg="";try{const q=qrcode(0,"M");q.addData(cfg.reviewInvite);q.make();svg=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}
+    $("rlist").innerHTML=`<div class="inv"><div class="st">★★★★★</div><h3 class="tr" data-t="inv1">${esc(T("inv1"))}</h3><div class="qb">${svg}</div><p class="tr" data-t="inv2">${esc(T("inv2"))}</p></div>`;return}
+  $("rsum").style.display="";
   $("rsum").innerHTML=`<b>${esc(Number(rating).toFixed(1))}</b><div><div class="st">${stars(rating)}</div><small>${esc(Number(count).toLocaleString("de-CH"))} <span data-t="gb">${esc(T("gb"))}</span>${cfg.sample?' · <span data-t="sample">'+esc(T("sample"))+'</span>':""}</small></div>`;
   const html=list.map(r=>`<div class="rv"><span class="gbadge">G Google</span><div class="st">${stars(r[0])}</div><p>“${esc(r[1])}”</p><span>${esc(r[2])}</span></div>`).join("");
   const el=$("rlist");el.innerHTML=html+html;
