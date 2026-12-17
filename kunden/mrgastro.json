@@ -1,0 +1,245 @@
+{
+ "name": "M&R Gastro Schweiz",
+ "slogan": "Von der Idee zur Vision · Showroom Gretzenbach",
+ "logo": "img/logo.png",
+ "accent": "#c9a96e",
+ "bg": "#0a0a0b",
+ "panel": "#141415",
+ "panel2": "#1c1c1e",
+ "glow": "#2a2622",
+ "slideSec": 7,
+ "videos": [
+  "v/mrg1.mp4",
+  "v/mrg2.mp4",
+  "v/mrg3.mp4",
+  "v/mrg4.mp4",
+  "v/mrg5.mp4",
+  "v/mrg6.mp4"
+ ],
+ "rating": 4.4,
+ "ratingCount": 27,
+ "reviewsUrl": "",
+ "reviews": [
+  [
+   5,
+   "Ich bin mit dem gesamten Service von MR Gastro mehr als zufrieden. Schon beim ersten Gespräch wurde ich sehr freundlich und professionell empfangen. Das Team hat sich viel Zeit genommen, mich umfassend zu beraten und mir genau die Lösungen empfohlen, die am besten zu meinem neu eröffneten Restaurant passen – sowohl bei der Einrichtung als auch bei der Kaffeemaschine. Besonders beeindruckt hat mich, dass nicht einfach das Teuerste verkauft wurde, sondern wirklich auf meine Bedürfnisse eingegangen wurde. Auch bei der Preisgestaltung und den Zahlungsbedingungen wurde ich sehr fair und entgegenkommend unterstützt. Die Lieferung und Montage erfolgten schnell, sauber und äußerst professionell. Das gesamte Team arbeitet zuverlässig, kompetent und kundenorientiert. Ich kann MR Gastro mit bestem Gewissen weiterempfehlen und bedanke mich herzlich für die hervorragende Zusammenarbeit!",
+   "Ferdi Ö."
+  ],
+  [
+   5,
+   "Ich bin mit den gekauften Produkten sehr zufrieden. Ich habe einen Elektrogrill und eine Fritteuse gekauft, und beide Geräte funktionieren einwandfrei. Die Qualität der Produkte hat mich überzeugt – sie sind robust, praktisch und perfekt für den täglichen Einsatz in der Gastronomie geeignet. Auch der Bestellvorgang verlief einfach und problemlos. Insgesamt bin ich mit den Produkten und dem Service sehr zufrieden und kann das Unternehmen gerne weiterempfehlen.",
+   "Benjámin Z."
+  ],
+  [
+   5,
+   "Ich habe bei MR Gastro dieses Gastrogerät gekauft und bin sehr zufrieden. Die Verarbeitung ist hochwertig, das Gerät wirkt robust und professionell – genau das, was man für den Gastronomiebereich braucht. Die Beratung war freundlich, …",
+   "Rojhat D."
+  ]
+ ],
+ "camps": [
+  [
+   "Showroom",
+   "Pizzaofen",
+   "Steinofen-Qualität für Ihr Lokal",
+   "",
+   "img/kart_1_pizzaofen.jpg"
+  ],
+  [
+   "Bestseller",
+   "Dönergrill",
+   "Robust, sparsam, sofort lieferbar",
+   "",
+   "img/kart_2_doenergrill.jpg"
+  ],
+  [
+   "Profi",
+   "Kombidämpfer",
+   "Dampfen, Backen, Garen in einem Gerät",
+   "",
+   "img/kart_3_kombidaempfer.jpg"
+  ],
+  [
+   "Café & Bar",
+   "Espressomaschine",
+   "Beratung, Lieferung und Montage",
+   "",
+   "img/kart_4_espressomaschine.jpg"
+  ],
+  [
+   "Imbiss",
+   "Fritteuse",
+   "Für den täglichen Einsatz gebaut",
+   "",
+   "img/kart_5_fritteuse.jpg"
+  ],
+  [
+   "Kühlung",
+   "Glastür-Kühlschrank",
+   "Getränke perfekt präsentiert",
+   "",
+   "img/kart_6_glastuerkuehlschrank.jpg"
+  ]
+ ],
+ "qrs": [
+  [
+   "Bewerten Sie uns",
+   "https://www.google.com/maps/search/?api=1&query=M%26R%20Gastro%20Schweiz%20Gretzenbach",
+   "rate"
+  ],
+  [
+   "TWINT",
+   "https://www.twint.ch",
+   "twint"
+  ],
+  [
+   "Website",
+   "https://mrgastro.ch"
+  ],
+  [
+   "Route",
+   "https://www.google.com/maps/dir/?api=1&destination=Oltnerstrasse%2026%2C%205014%20Gretzenbach"
+  ]
+ ],
+ "langs": [
+  "de",
+  "fr",
+  "it",
+  "en"
+ ],
+ "langSec": 12,
+ "sbb": "Schönenwerd SO",
+ "weather": {
+  "place": "Gretzenbach",
+  "lat": 47.36,
+  "lon": 7.997
+ },
+ "tr": {
+  "fr": {
+   "slogan": "De l'idée à la vision · Showroom Gretzenbach",
+   "ticker": "Showroom : Oltnerstrasse 26, 5014 Gretzenbach  •  Tél. +41 58 668 69 69  •  Conseil, livraison et installation d'un seul fournisseur  •  De l'idée à la vision  •  mrgastro.ch",
+   "camps": [
+    [
+     "Showroom",
+     "Four à pizza",
+     "La qualité du four en pierre pour votre établissement"
+    ],
+    [
+     "Best-seller",
+     "Grill à döner",
+     "Robuste, économique, livrable immédiatement"
+    ],
+    [
+     "Pro",
+     "Four mixte vapeur",
+     "Vapeur, cuisson et rôtissage en un seul appareil"
+    ],
+    [
+     "Café & Bar",
+     "Machine à espresso",
+     "Conseil, livraison et installation"
+    ],
+    [
+     "Snack",
+     "Friteuse",
+     "Conçue pour un usage quotidien"
+    ],
+    [
+     "Froid",
+     "Frigo à porte vitrée",
+     "Vos boissons parfaitement présentées"
+    ]
+   ],
+   "qrs": [
+    "Évaluez-nous",
+    "TWINT",
+    "Site web",
+    "Itinéraire"
+   ]
+  },
+  "it": {
+   "slogan": "Dall'idea alla visione · Showroom Gretzenbach",
+   "ticker": "Showroom: Oltnerstrasse 26, 5014 Gretzenbach  •  Tel. +41 58 668 69 69  •  Consulenza, consegna e montaggio da un unico fornitore  •  Dall'idea alla visione  •  mrgastro.ch",
+   "camps": [
+    [
+     "Showroom",
+     "Forno per pizza",
+     "Qualità del forno a pietra per il vostro locale"
+    ],
+    [
+     "Più venduto",
+     "Griglia per kebab",
+     "Robusta, efficiente, subito disponibile"
+    ],
+    [
+     "Pro",
+     "Forno combinato",
+     "Vapore, cottura e forno in un unico apparecchio"
+    ],
+    [
+     "Café & Bar",
+     "Macchina per espresso",
+     "Consulenza, consegna e montaggio"
+    ],
+    [
+     "Snack",
+     "Friggitrice",
+     "Costruita per l'uso quotidiano"
+    ],
+    [
+     "Refrigerazione",
+     "Frigo con porta in vetro",
+     "Bevande presentate alla perfezione"
+    ]
+   ],
+   "qrs": [
+    "Valutateci",
+    "TWINT",
+    "Sito web",
+    "Percorso"
+   ]
+  },
+  "en": {
+   "slogan": "From idea to vision · Showroom Gretzenbach",
+   "ticker": "Showroom: Oltnerstrasse 26, 5014 Gretzenbach  •  Phone +41 58 668 69 69  •  Advice, delivery and installation from a single source  •  From idea to vision  •  mrgastro.ch",
+   "camps": [
+    [
+     "Showroom",
+     "Pizza oven",
+     "Stone-oven quality for your venue"
+    ],
+    [
+     "Bestseller",
+     "Doner grill",
+     "Robust, efficient, available now"
+    ],
+    [
+     "Pro",
+     "Combi steamer",
+     "Steam, bake and cook in one unit"
+    ],
+    [
+     "Café & Bar",
+     "Espresso machine",
+     "Advice, delivery and installation"
+    ],
+    [
+     "Snack bar",
+     "Deep fryer",
+     "Built for daily use"
+    ],
+    [
+     "Cooling",
+     "Glass-door fridge",
+     "Drinks perfectly presented"
+    ]
+   ],
+   "qrs": [
+    "Rate us",
+    "TWINT",
+    "Website",
+    "Directions"
+   ]
+  }
+ },
+ "ticker": "Showroom: Oltnerstrasse 26, 5014 Gretzenbach  •  Tel. +41 58 668 69 69  •  Beratung, Lieferung und Montage aus einer Hand  •  Von der Idee zur Vision  •  mrgastro.ch"
+}

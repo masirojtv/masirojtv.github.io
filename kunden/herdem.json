@@ -1,0 +1,202 @@
+{
+ "sector": "Möbel",
+ "name": "Herdem Möbel",
+ "slogan": "Möbel & Wohnideen · Bahnhofstrasse 3, Dietlikon",
+ "logo": "",
+ "accent": "#d9b38c",
+ "bg": "#0b0c0d",
+ "panel": "#16181a",
+ "panel2": "#1e2124",
+ "glow": "#2b2a26",
+ "slideSec": 7,
+ "photoCover": true,
+ "videos": [
+  "v/hm1.mp4",
+  "v/hm2.mp4",
+  "v/hm3.mp4",
+  "v/hm4.mp4"
+ ],
+ "rating": 0,
+ "ratingCount": 0,
+ "reviewsUrl": "",
+ "reviews": [],
+ "reviewInvite": "https://www.google.com/maps/search/?api=1&query=Herdem%20M%C3%B6bel%20Dietlikon",
+ "camps": [
+  [
+   "Schlafzimmer",
+   "Armoni Schlafzimmer-Set",
+   "Bett, Schminktisch & Nachttische · Kostenloser Versand",
+   "Preis auf Anfrage",
+   "img/hm_armoni.jpg"
+  ],
+  [
+   "Esszimmer",
+   "Armoni Esszimmergarnitur",
+   "Tisch, Stühle & Sideboard im Set",
+   "Preis auf Anfrage",
+   "img/hm_armoni_ess.jpg"
+  ],
+  [
+   "Wohnen",
+   "Ayasofya Kollektion",
+   "TV-Wand, Sofa & Sessel · zeitloses Design",
+   "Preis auf Anfrage",
+   "img/hm_ayasofya.jpg"
+  ],
+  [
+   "Service",
+   "Per WhatsApp bestellen",
+   "+41 79 860 96 93 · Kostenloser Versand",
+   "",
+   "💬",
+   "#14301f",
+   "#25a35a"
+  ]
+ ],
+ "qrs": [
+  [
+   "Website",
+   "https://herdemmobel.ch"
+  ],
+  [
+   "Anrufen",
+   "tel:+41798609693"
+  ],
+  [
+   "Route",
+   "https://www.google.com/maps/dir/?api=1&destination=Bahnhofstrasse%203%2C%208305%20Dietlikon"
+  ]
+ ],
+ "langs": [
+  "de",
+  "fr",
+  "it",
+  "en"
+ ],
+ "langSec": 12,
+ "sbb": "Dietlikon",
+ "weather": {
+  "place": "Dietlikon",
+  "lat": 47.418,
+  "lon": 8.618
+ },
+ "ui": {
+  "de": {
+   "camp": "Aktuelle Angebote"
+  },
+  "fr": {
+   "camp": "Offres actuelles"
+  },
+  "it": {
+   "camp": "Offerte attuali"
+  },
+  "en": {
+   "camp": "Current offers"
+  }
+ },
+ "ticker": "Herdem Möbel  •  Bahnhofstrasse 3, 8305 Dietlikon  •  Tel. +41 79 860 96 93  •  herdemmobel.ch  •  Sofas, Betten, Esstische und mehr",
+ "tr": {
+  "fr": {
+   "slogan": "Meubles & idées déco · Bahnhofstrasse 3, Dietlikon",
+   "ticker": "Herdem Möbel  •  Bahnhofstrasse 3, 8305 Dietlikon  •  Tél. +41 79 860 96 93  •  herdemmobel.ch  •  Canapés, lits, tables et plus",
+   "camps": [
+    [
+     "Chambre",
+     "Chambre à coucher Armoni",
+     "Lit, coiffeuse & chevets · livraison gratuite",
+     "Prix sur demande"
+    ],
+    [
+     "Salle à manger",
+     "Salle à manger Armoni",
+     "Table, chaises & buffet en set",
+     "Prix sur demande"
+    ],
+    [
+     "Séjour",
+     "Collection Ayasofya",
+     "Meuble TV, canapé & fauteuil · design intemporel",
+     "Prix sur demande"
+    ],
+    [
+     "Service",
+     "Commander par WhatsApp",
+     "+41 79 860 96 93 · livraison gratuite"
+    ]
+   ],
+   "qrs": [
+    "Site web",
+    "Appeler",
+    "Itinéraire"
+   ]
+  },
+  "it": {
+   "slogan": "Mobili & idee d'arredo · Bahnhofstrasse 3, Dietlikon",
+   "ticker": "Herdem Möbel  •  Bahnhofstrasse 3, 8305 Dietlikon  •  Tel. +41 79 860 96 93  •  herdemmobel.ch  •  Divani, letti, tavoli e altro",
+   "camps": [
+    [
+     "Camera",
+     "Camera da letto Armoni",
+     "Letto, toeletta & comodini · spedizione gratuita",
+     "Prezzo su richiesta"
+    ],
+    [
+     "Sala da pranzo",
+     "Sala da pranzo Armoni",
+     "Tavolo, sedie & credenza in set",
+     "Prezzo su richiesta"
+    ],
+    [
+     "Soggiorno",
+     "Collezione Ayasofya",
+     "Parete TV, divano & poltrona · design senza tempo",
+     "Prezzo su richiesta"
+    ],
+    [
+     "Servizio",
+     "Ordina via WhatsApp",
+     "+41 79 860 96 93 · spedizione gratuita"
+    ]
+   ],
+   "qrs": [
+    "Sito web",
+    "Chiama",
+    "Percorso"
+   ]
+  },
+  "en": {
+   "slogan": "Furniture & interior ideas · Bahnhofstrasse 3, Dietlikon",
+   "ticker": "Herdem Möbel  •  Bahnhofstrasse 3, 8305 Dietlikon  •  Phone +41 79 860 96 93  •  herdemmobel.ch  •  Sofas, beds, dining tables and more",
+   "camps": [
+    [
+     "Bedroom",
+     "Armoni bedroom set",
+     "Bed, dressing table & nightstands · free delivery",
+     "Price on request"
+    ],
+    [
+     "Dining",
+     "Armoni dining set",
+     "Table, chairs & sideboard as a set",
+     "Price on request"
+    ],
+    [
+     "Living",
+     "Ayasofya collection",
+     "TV wall, sofa & armchair · timeless design",
+     "Price on request"
+    ],
+    [
+     "Service",
+     "Order via WhatsApp",
+     "+41 79 860 96 93 · free delivery"
+    ]
+   ],
+   "qrs": [
+    "Website",
+    "Call us",
+    "Directions"
+   ]
+  }
+ }
+}

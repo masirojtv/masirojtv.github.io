@@ -2488,9 +2488,20 @@ var qrcode = function() {
 </script>
 <script src="demos.js"></script>
 <script>
-const DID=(new URLSearchParams(location.search).get("d")||"mrgastro").toLowerCase();
-const DEMO=DEMOS[DID]||DEMOS.mrgastro;
-const KEY="tvscreen.cfg."+DID+".v3";
+const QS=new URLSearchParams(location.search);
+/* Kundenmodus: ?k=herdem lädt kunden/herdem.json (zentral verwaltet), sonst Demo ?d=… */
+const KID=(QS.get("k")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"");
+const KCACHE="tvscreen.kunde."+KID;
+const DID=(QS.get("d")||"mrgastro").toLowerCase();
+const DEMO=(()=>{if(KID){try{const c=localStorage.getItem(KCACHE);if(c){const j=JSON.parse(c);return Object.assign({},DEMOS[j.base]||{},j)}}catch(e){}return Object.assign({},DEMOS[DID]||DEMOS.mrgastro,{name:"",slogan:"",camps:[],reviews:[],videos:[]})}return DEMOS[DID]||DEMOS.mrgastro})();
+const KEY=KID?"":"tvscreen.cfg."+DID+".v3";
+if(KID){
+ const pull=async()=>{try{const r=await fetch("kunden/"+KID+".json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();JSON.parse(t);
+   if(t!==localStorage.getItem(KCACHE)){localStorage.setItem(KCACHE,t);location.reload()}}catch(e){console.warn("Kunde laden",e)}};
+ pull();setInterval(pull,5*60*1000);
+}
+/* Kiosk: täglich um ca. 04:00 (Zürich) neu laden, damit Updates sicher ankommen */
+setInterval(()=>{const h=+new Date().toLocaleString("en-GB",{timeZone:"Europe/Zurich",hour:"2-digit",hour12:false});if(h===4&&performance.now()>3600e3)location.reload()},10*60*1000);
 const UI={
  de:{rev:"Das sagen unsere Kunden",camp:"Aus unserem Sortiment",gb:"Google-Bewertungen",inv1:"Waren Sie zufrieden? Bewerten Sie uns auf Google",inv2:"Kamera öffnen, QR-Code scannen – danke!",sample:"Beispieldaten",trains:"Nächste Züge ab",pl:"Gl.",loc:"de-CH",now:"jetzt"},
  fr:{rev:"Ce que disent nos clients",camp:"Notre assortiment",gb:"avis Google",inv1:"Satisfait ? Laissez-nous un avis Google",inv2:"Ouvrez l’appareil photo, scannez le code – merci !",sample:"données d'exemple",trains:"Prochains trains depuis",pl:"Voie",loc:"fr-CH",now:"maint."},
@@ -2501,8 +2512,8 @@ let lang="de";
 const T=k=>(cfg.ui&&cfg.ui[lang]&&cfg.ui[lang][k])||(UI[lang]||UI.de)[k];
 const TR=()=>lang==="de"?null:(cfg.tr||{})[lang];
 let cfg=load();
-function load(){try{const p=new URLSearchParams(location.search).get("cfg");if(p)return Object.assign({},DEMO,JSON.parse(decodeURIComponent(escape(atob(p)))));const s=localStorage.getItem(KEY);if(s)return Object.assign({},DEMO,JSON.parse(s))}catch(e){console.warn(e)}return JSON.parse(JSON.stringify(DEMO))}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}}
+function load(){try{const p=new URLSearchParams(location.search).get("cfg");if(p)return Object.assign({},DEMO,JSON.parse(decodeURIComponent(escape(atob(p)))));const s=KEY&&localStorage.getItem(KEY);if(s)return Object.assign({},DEMO,JSON.parse(s))}catch(e){console.warn(e)}return JSON.parse(JSON.stringify(DEMO))}
+function save(){if(!KEY)return;try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -2711,7 +2722,8 @@ function readAdmin(){
 }
 function openAdm(){fillAdmin();$("adm").style.display="block"}
 $("gear").onclick=openAdm;
-addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")return;if(e.key==="a"||e.key==="A")openAdm();if(e.key==="Escape")$("adm").style.display="none"});
+if(KID)$("gear").style.display="none";
+addEventListener("keydown",e=>{if(KID)return;if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")return;if(e.key==="a"||e.key==="A")openAdm();if(e.key==="Escape")$("adm").style.display="none"});
 $("b_close").onclick=()=>$("adm").style.display="none";
 $("b_save").onclick=()=>{readAdmin();save();applyAll();$("adm").style.display="none"};
 $("b_reset").onclick=e=>{const b=e.target;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Emin misiniz? Tekrar tıklayın";setTimeout(()=>{b.dataset.ok="";b.textContent="Örnek verilere dön"},4000);return}cfg=JSON.parse(JSON.stringify(DEMO));save();fillAdmin();applyAll()};
