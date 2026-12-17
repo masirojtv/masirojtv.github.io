@@ -39,6 +39,10 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Se
 .tr{transition:opacity .45s}.fade .tr{opacity:0}
 #time{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
 #date{font-size:18px;color:var(--muted)}
+#ohrs{font-size:15px;font-weight:600;color:var(--accent);margin-top:4px;display:none}
+#ohrs:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ecf8e;margin-right:7px;vertical-align:1px}
+#closed{position:fixed;inset:0;background:#000;z-index:40;display:none;cursor:none}
+.hrs{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.hrs input.bad{border-color:#e5484d!important}
 /* columns */
 #cols{position:absolute;left:48px;right:48px;top:136px;bottom:96px;display:grid;grid-template-columns:1fr 476px 1fr;gap:40px}
 .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.06);overflow:hidden;position:relative}
@@ -120,7 +124,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Se
     <div id="logo"></div>
     <div><div id="bname"></div><div id="live"><i></i><span id="slogan" class="tr">Canlı yayında</span></div></div>
     <div id="info"><div id="sbb"></div><div id="wx"></div><div id="langs"></div><div id="radio"></div></div>
-    <div id="clock"><div id="time"></div><div id="date" class="tr"></div></div>
+    <div id="clock"><div id="time"></div><div id="date" class="tr"></div><div id="ohrs"></div></div>
   </div>
   <div id="cols">
     <div class="card" id="rcard">
@@ -176,18 +180,28 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Se
     <div><label>Dil süresi (sn) – sadece alt bant yoksa</label><input id="f_langsec" type="number" min="5"></div>
     <div><label>SBB durağı (boş = gizle)</label><input id="f_sbb" placeholder="Schönenwerd SO"></div>
   </div>
-  <h2>🎵 Radyo</h2>
-  <div class="row">
-    <div><label>Kanal</label><select id="f_radio" style="width:100%;padding:10px;border-radius:8px;background:#0e1116;color:#e8ecf1;border:1px solid #2a313b;font:inherit">
-      <option value="">Kapalı</option><option value="rsp">Radio Swiss Pop – reklamsız, haber yok (önerilen)</option><option value="rsj">Radio Swiss Jazz – reklamsız</option><option value="rsc">Radio Swiss Classic – reklamsız</option><option value="srf3">SRF 3 – haberli</option></select></div>
-    <div><label>Ses seviyesi (0–100)</label><input id="f_rvol" type="number" min="0" max="100"></div>
-  </div>
   <div class="row">
     <div><label>Hava: yer adı (boş = gizle)</label><input id="f_wxp"></div>
     <div><label>Hava: enlem</label><input id="f_wxlat" type="number" step="0.001"></div>
     <div><label>Hava: boylam</label><input id="f_wxlon" type="number" step="0.001"></div>
   </div>
   <div class="hint">QR satırına üçüncü alan ekleyebilirsiniz: <code>rate</code> (Google yorum QR'ı, parlak çerçeve) veya <code>twint</code> (TWINT ödeme QR'ı). Örnek: <code>TWINT | https://... | twint</code></div>
+  <h2>🕘 Açılış saatleri (ekran bu saatler dışında kararır)</h2>
+  <label>Örnek: <code>08:00-18:30</code> · öğle arası: <code>08:00-12:00, 13:30-18:30</code> · boş = o gün kapalı · hepsi boş = ekran hep açık</label>
+  <div class="hrs">
+    <div><label>Pzt</label><input id="h1" placeholder="08:00-18:30"></div><div><label>Sal</label><input id="h2"></div><div><label>Çar</label><input id="h3"></div>
+    <div><label>Per</label><input id="h4"></div><div><label>Cum</label><input id="h5"></div><div><label>Cmt</label><input id="h6"></div><div><label>Paz</label><input id="h0"></div>
+  </div>
+  <div class="row">
+    <div><label>Açılıştan önce / kapanıştan sonra ekstra dakika</label><input id="f_hpad" type="number" min="0" max="120"></div>
+    <div><label>"Geöffnet bis …" yazısı</label><select id="f_hlab" style="width:100%;padding:10px;border-radius:8px;background:#0e1116;color:#e8ecf1;border:1px solid #2a313b;font:inherit"><option value="1">Göster</option><option value="0">Gizle</option></select></div>
+  </div>
+  <h2>🎵 Radyo</h2>
+  <div class="row">
+    <div><label>Kanal</label><select id="f_radio" style="width:100%;padding:10px;border-radius:8px;background:#0e1116;color:#e8ecf1;border:1px solid #2a313b;font:inherit">
+      <option value="">Kapalı</option><option value="rsp">Radio Swiss Pop – reklamsız, haber yok (önerilen)</option><option value="rsj">Radio Swiss Jazz – reklamsız</option><option value="rsc">Radio Swiss Classic – reklamsız</option><option value="srf3">SRF 3 – haberli</option></select></div>
+    <div><label>Ses seviyesi (0–100)</label><input id="f_rvol" type="number" min="0" max="100"></div>
+  </div>
   <h2>Alt bant duyurusu</h2>
   <input id="f_ticker">
   <div class="btns">
@@ -2514,10 +2528,10 @@ if(KID){
 /* Kiosk: täglich um ca. 04:00 (Zürich) neu laden, damit Updates sicher ankommen */
 setInterval(()=>{const h=+new Date().toLocaleString("en-GB",{timeZone:"Europe/Zurich",hour:"2-digit",hour12:false});if(h===4&&performance.now()>3600e3)location.reload()},10*60*1000);
 const UI={
- de:{rev:"Das sagen unsere Kunden",camp:"Aus unserem Sortiment",gb:"Google-Bewertungen",inv1:"Waren Sie zufrieden? Bewerten Sie uns auf Google",inv2:"Kamera öffnen, QR-Code scannen – danke!",sample:"Beispieldaten",trains:"Nächste Züge ab",pl:"Gl.",loc:"de-CH",now:"jetzt"},
- fr:{rev:"Ce que disent nos clients",camp:"Notre assortiment",gb:"avis Google",inv1:"Satisfait ? Laissez-nous un avis Google",inv2:"Ouvrez l’appareil photo, scannez le code – merci !",sample:"données d'exemple",trains:"Prochains trains depuis",pl:"Voie",loc:"fr-CH",now:"maint."},
- it:{rev:"Cosa dicono i nostri clienti",camp:"Il nostro assortimento",gb:"recensioni Google",inv1:"Soddisfatti? Lasciateci una recensione su Google",inv2:"Aprite la fotocamera, scansionate il codice – grazie!",sample:"dati di esempio",trains:"Prossimi treni da",pl:"Bin.",loc:"it-CH",now:"ora"},
- en:{rev:"What our customers say",camp:"From our range",gb:"Google reviews",inv1:"Happy with us? Rate us on Google",inv2:"Open your camera, scan the code – thank you!",sample:"sample data",trains:"Next trains from",pl:"Pl.",loc:"en-GB",now:"now"}
+ de:{rev:"Das sagen unsere Kunden",camp:"Aus unserem Sortiment",gb:"Google-Bewertungen",inv1:"Waren Sie zufrieden? Bewerten Sie uns auf Google",inv2:"Kamera öffnen, QR-Code scannen – danke!",sample:"Beispieldaten",trains:"Nächste Züge ab",pl:"Gl.",loc:"de-CH",now:"jetzt",open:"Geöffnet bis"},
+ fr:{rev:"Ce que disent nos clients",camp:"Notre assortiment",gb:"avis Google",inv1:"Satisfait ? Laissez-nous un avis Google",inv2:"Ouvrez l’appareil photo, scannez le code – merci !",sample:"données d'exemple",trains:"Prochains trains depuis",pl:"Voie",loc:"fr-CH",now:"maint.",open:"Ouvert jusqu’à"},
+ it:{rev:"Cosa dicono i nostri clienti",camp:"Il nostro assortimento",gb:"recensioni Google",inv1:"Soddisfatti? Lasciateci una recensione su Google",inv2:"Aprite la fotocamera, scansionate il codice – grazie!",sample:"dati di esempio",trains:"Prossimi treni da",pl:"Bin.",loc:"it-CH",now:"ora",open:"Aperto fino alle"},
+ en:{rev:"What our customers say",camp:"From our range",gb:"Google reviews",inv1:"Happy with us? Rate us on Google",inv2:"Open your camera, scan the code – thank you!",sample:"sample data",trains:"Next trains from",pl:"Pl.",loc:"en-GB",now:"now",open:"Open until"}
 };
 let lang="de";
 const T=k=>(cfg.ui&&cfg.ui[lang]&&cfg.ui[lang][k])||(UI[lang]||UI.de)[k];
@@ -2744,9 +2758,35 @@ function buildRadio(){
     const go=()=>{removeEventListener("keydown",go);removeEventListener("click",go);play()};addEventListener("keydown",go);addEventListener("click",go)})};
   radioEl.onerror=radioEl.onstalled=()=>{box.classList.add("off");clearTimeout(radioRetry);radioRetry=setTimeout(play,5000)};
   radioEl.onplaying=()=>box.classList.remove("off");
-  play();
+  if(!hoursOff)play();
 }
-applyAll();buildRadio();
+/* ---------- Öffnungszeiten: Bildschirm aus ausserhalb der Zeiten ---------- */
+/* cfg.hours = {"1":"08:00-18:30", ... "0":""}  (0=So … 6=Sa; leer = Ruhetag; mehrere Zeiten mit Komma: "08-12, 13:30-18:30")
+   Sicherheitsregeln: keine Zeiten eingetragen -> immer an. Unlesbare Angabe -> an (nie aus Versehen schwarz). */
+function zhNow(){const p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Zurich",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+  return {d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday),m:(+p.hour%24)*60+(+p.minute)}}
+function parseHM(t){const m=/^(\d{1,2})(?:[:.h](\d{2}))?$/.exec(String(t??"").trim());if(!m)return null;const h=+m[1],mi=+(m[2]||0);return h<=24&&mi<60?h*60+mi:null}
+function parseDay(txt){txt=String(txt||"").trim();if(!txt)return [];const out=[];
+  for(const part of txt.split(/[,;]/)){const [a,b]=part.split(/[-–]/);const s=parseHM(a),e=parseHM(b);if(s===null||e===null)return null;out.push([s,e])}return out}
+function hoursState(){
+  const H=cfg.hours;if(!H||!Object.values(H).some(v=>String(v||"").trim()))return {on:true};
+  const pad=Math.max(0,+(cfg.hoursPad??10)||0),{d,m}=zhNow(),yd=(d+6)%7;
+  const today=parseDay(H[d]),yest=parseDay(H[yd]);if(today===null||yest===null)return {on:true};
+  for(const [s,e] of today){if(s<e?(m>=s-pad&&m<e+pad):(m>=s-pad))return {on:true,until:e}}
+  for(const [s,e] of yest){if(s>e&&m<e+pad)return {on:true,until:e}}
+  return {on:false}}
+const fmtHM=v=>String(Math.floor(v/60)%24).padStart(2,"0")+":"+String(v%60).padStart(2,"0");
+let hoursOff=false;
+function checkHours(){
+  let st;try{st=hoursState()}catch(e){st={on:true}}
+  const o=$("ohrs");if(st.on&&st.until!=null&&cfg.hoursLabel!==false){o.textContent=T("open")+" "+fmtHM(st.until);o.style.display="block"}else o.style.display="none";
+  if(!st.on&&!hoursOff){hoursOff=true;$("closed").style.display="block";
+    document.querySelectorAll("#vcard video").forEach(v=>v.pause());try{radioEl.pause()}catch(e){}}
+  else if(st.on&&hoursOff){hoursOff=false;$("closed").style.display="none";
+    const v=document.querySelector("#vcard video");if(v)v.play().catch(()=>playVideo());else playVideo();buildRadio()}
+}
+setInterval(checkHours,30000);
+applyAll();buildRadio();checkHours();
 setInterval(()=>{if(cfg.reviewsUrl)buildReviews()},30*60*1000);
 
 /* admin */
@@ -2756,7 +2796,7 @@ async function fillAdmin(){
   $("f_vurls").value=(cfg.videos||[]).join("\n");$("f_rating").value=cfg.rating;$("f_rcount").value=cfg.ratingCount;$("f_rurl").value=cfg.reviewsUrl||"";
   $("f_reviews").value=cfg.reviews.map(r=>r.join(" | ")).join("\n");$("f_camps").value=cfg.camps.map(r=>r.join(" | ")).join("\n");
   $("f_qrs").value=cfg.qrs.map(r=>r.join(" | ")).join("\n");$("f_ticker").value=cfg.ticker;
-  $("f_radio").value=typeof cfg.radio==="string"?cfg.radio:"";$("f_rvol").value=Math.round((cfg.radioVol??0.6)*100);$("f_langs").value=(cfg.langs||[]).join(",");$("f_langsec").value=cfg.langSec||12;$("f_sbb").value=cfg.sbb||"";
+  for(let d=0;d<7;d++){const e=$("h"+d);e.value=(cfg.hours||{})[d]||"";e.classList.toggle("bad",parseDay(e.value)===null);e.oninput=()=>e.classList.toggle("bad",parseDay(e.value)===null)}$("f_hpad").value=cfg.hoursPad??10;$("f_hlab").value=cfg.hoursLabel===false?"0":"1";$("f_radio").value=typeof cfg.radio==="string"?cfg.radio:"";$("f_rvol").value=Math.round((cfg.radioVol??0.6)*100);$("f_langs").value=(cfg.langs||[]).join(",");$("f_langsec").value=cfg.langSec||12;$("f_sbb").value=cfg.sbb||"";
   const w=cfg.weather||{};$("f_wxp").value=w.place||"";$("f_wxlat").value=w.lat??"";$("f_wxlon").value=w.lon??"";
   const vs=await vAll().catch(()=>[]);
   $("vlist").innerHTML=vs.map(v=>`<div><span>📼 ${esc(v.name)} (${(v.blob.size/1048576).toFixed(1)} MB)${v.temp?' <em style="color:var(--accent)">· bu cihaza kaydedilemedi, sayfa yenilenene kadar oynar</em>':''}</span><button data-id="${v.id}">Sil</button></div>`).join("")||'<div style="color:var(--muted)">Yüklü video yok</div>';
@@ -2768,7 +2808,7 @@ function readAdmin(){
   cfg.rating=+$("f_rating").value||0;cfg.ratingCount=+$("f_rcount").value||0;cfg.reviewsUrl=$("f_rurl").value.trim();
   cfg.reviews=lines($("f_reviews").value).map(r=>[+r[0]||5,r[1]||"",r[2]||""]);
   cfg.camps=lines($("f_camps").value);cfg.qrs=lines($("f_qrs").value).map(r=>r[2]?[r[0],r[1],r[2]]:[r[0],r[1]]);
-  cfg.radio=$("f_radio").value;cfg.radioVol=Math.min(100,Math.max(0,+$("f_rvol").value||0))/100;cfg.langs=$("f_langs").value.split(",").map(x=>x.trim().toLowerCase()).filter(x=>UI[x]);cfg.langSec=+$("f_langsec").value||12;cfg.sbb=$("f_sbb").value.trim();
+  cfg.hours={};for(let d=0;d<7;d++)cfg.hours[d]=$("h"+d).value.trim();cfg.hoursPad=Math.max(0,+$("f_hpad").value||0);cfg.hoursLabel=$("f_hlab").value!=="0";cfg.radio=$("f_radio").value;cfg.radioVol=Math.min(100,Math.max(0,+$("f_rvol").value||0))/100;cfg.langs=$("f_langs").value.split(",").map(x=>x.trim().toLowerCase()).filter(x=>UI[x]);cfg.langSec=+$("f_langsec").value||12;cfg.sbb=$("f_sbb").value.trim();
   cfg.weather={place:$("f_wxp").value.trim(),lat:parseFloat($("f_wxlat").value),lon:parseFloat($("f_wxlon").value)};
   cfg.ticker=$("f_ticker").value;
 }
@@ -2777,7 +2817,7 @@ $("gear").onclick=openAdm;
 if(KID)$("gear").style.display="none";
 addEventListener("keydown",e=>{if(KID)return;if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")return;if(e.key==="a"||e.key==="A")openAdm();if(e.key==="Escape")$("adm").style.display="none"});
 $("b_close").onclick=()=>$("adm").style.display="none";
-$("b_save").onclick=()=>{readAdmin();save();applyAll();buildRadio();$("adm").style.display="none"};
+$("b_save").onclick=()=>{readAdmin();save();applyAll();buildRadio();checkHours();$("adm").style.display="none"};
 $("b_reset").onclick=e=>{const b=e.target;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Emin misiniz? Tekrar tıklayın";setTimeout(()=>{b.dataset.ok="";b.textContent="Örnek verilere dön"},4000);return}cfg=JSON.parse(JSON.stringify(DEMO));save();fillAdmin();applyAll()};
 $("b_export").onclick=()=>{readAdmin();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)],{type:"application/json"}));a.download="ekran-ayarlari.json";a.click()};
 $("b_import").onclick=()=>{const i=document.createElement("input");i.type="file";i.accept=".json";i.onchange=async()=>{try{cfg=Object.assign({},DEMO,JSON.parse(await i.files[0].text()));save();fillAdmin();applyAll()}catch(e){console.warn("Dosya okunamadı",e)}};i.click()};
@@ -2787,5 +2827,6 @@ $("f_vfiles").onchange=async e=>{for(const f of e.target.files)await vPut({id:Da
 if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{});
 </script>
 <script>if("serviceWorker" in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(e=>console.warn("SW",e));</script>
+<div id="closed"></div>
 </body>
 </html>
