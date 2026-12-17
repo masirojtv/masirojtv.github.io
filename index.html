@@ -53,7 +53,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Se
 /* video */
 #vcard{border-radius:32px;background:#000}
 #vcard video,#vcard iframe,#vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-#vph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;background:linear-gradient(160deg,#3a1c71,#d76d77,#ffaf7b);background-size:300% 300%;animation:grad 8s ease infinite}
+#vph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--accent) 45%,transparent),transparent 65%),linear-gradient(170deg,var(--panel2),var(--bg));}
 #vph .em{font-size:120px;animation:bob 3s ease-in-out infinite}
 #vph h3{font-size:34px;margin-top:20px}#vph p{font-size:19px;opacity:.85;margin-top:10px}
 @keyframes grad{50%{background-position:100% 100%}}
@@ -120,7 +120,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Se
       <div id="rsum" class="tr"></div>
       <div id="rwrap"><div id="rlist"></div></div>
     </div>
-    <div class="card" id="vcard"><div id="vph"><div class="em">🎬</div><h3>Dikey videolarınız burada döner</h3><p>Yönetim panelinden video ekleyin (⚙️ veya A tuşu)</p></div><div id="vtag"></div></div>
+    <div class="card" id="vcard"><div id="vph"><div class="em">🎬</div><h3>Ihr Video hier</h3><p>Produziert von Masiroj Produktion</p></div><div id="vtag"></div></div>
     <div class="card" id="ccard">
       <div class="title tr" data-t="camp">Aus unserem Sortiment</div>
       <div id="cslides"></div>
@@ -2483,53 +2483,19 @@ var qrcode = function() {
     return qrcode;
 }));
 </script>
+<script src="demos.js"></script>
 <script>
-const DEMO={
- name:"M&R Gastro Schweiz",slogan:"Von der Idee zur Vision · Showroom Gretzenbach",logo:"img/logo.png",accent:"#c9a96e",bg:"#0a0a0b",panel:"#141415",panel2:"#1c1c1e",glow:"#2a2622",slideSec:7,
- videos:["v/mrg1.mp4","v/mrg2.mp4","v/mrg3.mp4","v/mrg4.mp4","v/mrg5.mp4","v/mrg6.mp4"],
- rating:4.4,ratingCount:27,reviewsUrl:"",
- reviews:[
-  [5,"Ich bin mit dem gesamten Service von MR Gastro mehr als zufrieden. Schon beim ersten Gespräch wurde ich sehr freundlich und professionell empfangen. Das Team hat sich viel Zeit genommen, mich umfassend zu beraten und mir genau die Lösungen empfohlen, die am besten zu meinem neu eröffneten Restaurant passen – sowohl bei der Einrichtung als auch bei der Kaffeemaschine. Besonders beeindruckt hat mich, dass nicht einfach das Teuerste verkauft wurde, sondern wirklich auf meine Bedürfnisse eingegangen wurde. Auch bei der Preisgestaltung und den Zahlungsbedingungen wurde ich sehr fair und entgegenkommend unterstützt. Die Lieferung und Montage erfolgten schnell, sauber und äußerst professionell. Das gesamte Team arbeitet zuverlässig, kompetent und kundenorientiert. Ich kann MR Gastro mit bestem Gewissen weiterempfehlen und bedanke mich herzlich für die hervorragende Zusammenarbeit!","Ferdi Ö."],
-  [5,"Ich bin mit den gekauften Produkten sehr zufrieden. Ich habe einen Elektrogrill und eine Fritteuse gekauft, und beide Geräte funktionieren einwandfrei. Die Qualität der Produkte hat mich überzeugt – sie sind robust, praktisch und perfekt für den täglichen Einsatz in der Gastronomie geeignet. Auch der Bestellvorgang verlief einfach und problemlos. Insgesamt bin ich mit den Produkten und dem Service sehr zufrieden und kann das Unternehmen gerne weiterempfehlen.","Benjámin Z."],
-  [5,"Ich habe bei MR Gastro dieses Gastrogerät gekauft und bin sehr zufrieden. Die Verarbeitung ist hochwertig, das Gerät wirkt robust und professionell – genau das, was man für den Gastronomiebereich braucht. Die Beratung war freundlich, …","Rojhat D."]
- ],
- camps:[
-  ["Showroom","Pizzaofen","Steinofen-Qualität für Ihr Lokal","","img/kart_1_pizzaofen.jpg"],
-  ["Bestseller","Dönergrill","Robust, sparsam, sofort lieferbar","","img/kart_2_doenergrill.jpg"],
-  ["Profi","Kombidämpfer","Dampfen, Backen, Garen in einem Gerät","","img/kart_3_kombidaempfer.jpg"],
-  ["Café & Bar","Espressomaschine","Beratung, Lieferung und Montage","","img/kart_4_espressomaschine.jpg"],
-  ["Imbiss","Fritteuse","Für den täglichen Einsatz gebaut","","img/kart_5_fritteuse.jpg"],
-  ["Kühlung","Glastür-Kühlschrank","Getränke perfekt präsentiert","","img/kart_6_glastuerkuehlschrank.jpg"]
- ],
- qrs:[["Bewerten Sie uns","https://www.google.com/maps/search/?api=1&query=M%26R%20Gastro%20Schweiz%20Gretzenbach","rate"],["TWINT","https://www.twint.ch","twint"],["Website","https://mrgastro.ch"],["Route","https://www.google.com/maps/dir/?api=1&destination=Oltnerstrasse%2026%2C%205014%20Gretzenbach"]],
- langs:["de","fr","it","en"],langSec:12,
- sbb:"Schönenwerd SO",
- weather:{place:"Gretzenbach",lat:47.36,lon:7.997},
- tr:{
-  fr:{slogan:"De l'idée à la vision · Showroom Gretzenbach",
-   ticker:"Showroom : Oltnerstrasse 26, 5014 Gretzenbach  •  Tél. +41 58 668 69 69  •  Conseil, livraison et installation d'un seul fournisseur  •  De l'idée à la vision  •  mrgastro.ch",
-   camps:[["Showroom","Four à pizza","La qualité du four en pierre pour votre établissement"],["Best-seller","Grill à döner","Robuste, économique, livrable immédiatement"],["Pro","Four mixte vapeur","Vapeur, cuisson et rôtissage en un seul appareil"],["Café & Bar","Machine à espresso","Conseil, livraison et installation"],["Snack","Friteuse","Conçue pour un usage quotidien"],["Froid","Frigo à porte vitrée","Vos boissons parfaitement présentées"]],
-   qrs:["Évaluez-nous","TWINT","Site web","Itinéraire"]},
-  it:{slogan:"Dall'idea alla visione · Showroom Gretzenbach",
-   ticker:"Showroom: Oltnerstrasse 26, 5014 Gretzenbach  •  Tel. +41 58 668 69 69  •  Consulenza, consegna e montaggio da un unico fornitore  •  Dall'idea alla visione  •  mrgastro.ch",
-   camps:[["Showroom","Forno per pizza","Qualità del forno a pietra per il vostro locale"],["Più venduto","Griglia per kebab","Robusta, efficiente, subito disponibile"],["Pro","Forno combinato","Vapore, cottura e forno in un unico apparecchio"],["Café & Bar","Macchina per espresso","Consulenza, consegna e montaggio"],["Snack","Friggitrice","Costruita per l'uso quotidiano"],["Refrigerazione","Frigo con porta in vetro","Bevande presentate alla perfezione"]],
-   qrs:["Valutateci","TWINT","Sito web","Percorso"]},
-  en:{slogan:"From idea to vision · Showroom Gretzenbach",
-   ticker:"Showroom: Oltnerstrasse 26, 5014 Gretzenbach  •  Phone +41 58 668 69 69  •  Advice, delivery and installation from a single source  •  From idea to vision  •  mrgastro.ch",
-   camps:[["Showroom","Pizza oven","Stone-oven quality for your venue"],["Bestseller","Doner grill","Robust, efficient, available now"],["Pro","Combi steamer","Steam, bake and cook in one unit"],["Café & Bar","Espresso machine","Advice, delivery and installation"],["Snack bar","Deep fryer","Built for daily use"],["Cooling","Glass-door fridge","Drinks perfectly presented"]],
-   qrs:["Rate us","TWINT","Website","Directions"]}
- },
- ticker:"Showroom: Oltnerstrasse 26, 5014 Gretzenbach  •  Tel. +41 58 668 69 69  •  Beratung, Lieferung und Montage aus einer Hand  •  Von der Idee zur Vision  •  mrgastro.ch"
-};
-const KEY="tvscreen.cfg.mrg.v2";
+const DID=(new URLSearchParams(location.search).get("d")||"mrgastro").toLowerCase();
+const DEMO=DEMOS[DID]||DEMOS.mrgastro;
+const KEY="tvscreen.cfg."+DID+".v3";
 const UI={
- de:{rev:"Das sagen unsere Kunden",camp:"Aus unserem Sortiment",gb:"Google-Bewertungen",trains:"Nächste Züge ab",pl:"Gl.",loc:"de-CH",now:"jetzt"},
- fr:{rev:"Ce que disent nos clients",camp:"Notre assortiment",gb:"avis Google",trains:"Prochains trains depuis",pl:"Voie",loc:"fr-CH",now:"maint."},
- it:{rev:"Cosa dicono i nostri clienti",camp:"Il nostro assortimento",gb:"recensioni Google",trains:"Prossimi treni da",pl:"Bin.",loc:"it-CH",now:"ora"},
- en:{rev:"What our customers say",camp:"From our range",gb:"Google reviews",trains:"Next trains from",pl:"Pl.",loc:"en-GB",now:"now"}
+ de:{rev:"Das sagen unsere Kunden",camp:"Aus unserem Sortiment",gb:"Google-Bewertungen",sample:"Beispieldaten",trains:"Nächste Züge ab",pl:"Gl.",loc:"de-CH",now:"jetzt"},
+ fr:{rev:"Ce que disent nos clients",camp:"Notre assortiment",gb:"avis Google",sample:"données d'exemple",trains:"Prochains trains depuis",pl:"Voie",loc:"fr-CH",now:"maint."},
+ it:{rev:"Cosa dicono i nostri clienti",camp:"Il nostro assortimento",gb:"recensioni Google",sample:"dati di esempio",trains:"Prossimi treni da",pl:"Bin.",loc:"it-CH",now:"ora"},
+ en:{rev:"What our customers say",camp:"From our range",gb:"Google reviews",sample:"sample data",trains:"Next trains from",pl:"Pl.",loc:"en-GB",now:"now"}
 };
 let lang="de";
-const T=k=>(UI[lang]||UI.de)[k];
+const T=k=>(cfg.ui&&cfg.ui[lang]&&cfg.ui[lang][k])||(UI[lang]||UI.de)[k];
 const TR=()=>lang==="de"?null:(cfg.tr||{})[lang];
 let cfg=load();
 function load(){try{const p=new URLSearchParams(location.search).get("cfg");if(p)return Object.assign({},DEMO,JSON.parse(decodeURIComponent(escape(atob(p)))));const s=localStorage.getItem(KEY);if(s)return Object.assign({},DEMO,JSON.parse(s))}catch(e){console.warn(e)}return JSON.parse(JSON.stringify(DEMO))}
@@ -2561,11 +2527,11 @@ async function buildVideos(){
   vIdx=0;playVideo();
 }
 function showVErr(n){const p=$("vph");p.style.display="flex";p.innerHTML=`<div class="em">⚠️</div><h3>Video oynatılamadı</h3><p>${esc(n)}<br><br>Bu tarayıcı dosyanın biçimini açamıyor. Videoyu MP4 (H.264) olarak dışa aktarıp tekrar yükleyin.</p>`}
-const VPH_HTML=document.getElementById("vph").innerHTML;
+const VPH_HTML=()=>cfg.vph?`<div class="em">${esc(cfg.vph.em||"🎬")}</div><h3>${esc(cfg.vph.h||"")}</h3><p>${esc(cfg.vph.p||"")}</p>`:`<div class="em">🎬</div><h3>Ihr Video hier</h3><p>Produziert von Masiroj Produktion</p>`;
 function playVideo(){
   clearTimeout(vTimer);
   const c=$("vcard");c.querySelectorAll("video,iframe").forEach(e=>{if(e.src&&e.src.startsWith("blob:"))URL.revokeObjectURL(e.src);e.remove()});
-  const ph=$("vph");if(!vItems.length){ph.innerHTML=VPH_HTML;ph.style.display="flex";return}
+  const ph=$("vph");if(!vItems.length){ph.innerHTML=VPH_HTML();ph.style.display="flex";return}
   ph.style.display="none";
   let it=vItems[vIdx%vItems.length];vIdx++;
   for(let k=0;k<vItems.length&&it.bad;k++){it=vItems[vIdx%vItems.length];vIdx++}
@@ -2591,7 +2557,7 @@ async function buildReviews(){
   let list=cfg.reviews,rating=cfg.rating,count=cfg.ratingCount;
   if(cfg.reviewsUrl){try{const j=await (await fetch(cfg.reviewsUrl,{cache:"no-store"})).json();if(j.reviews){list=j.reviews.map(r=>[r.rating,r.text,r.author]);rating=j.rating??rating;count=j.count??count}}catch(e){console.warn("yorumlar alınamadı",e)}}
   list=(list||[]).filter(r=>+r[0]>=4);
-  $("rsum").innerHTML=`<b>${esc(Number(rating).toFixed(1))}</b><div><div class="st">${stars(rating)}</div><small>${esc(Number(count).toLocaleString("de-CH"))} <span data-t="gb">${esc(T("gb"))}</span></small></div>`;
+  $("rsum").innerHTML=`<b>${esc(Number(rating).toFixed(1))}</b><div><div class="st">${stars(rating)}</div><small>${esc(Number(count).toLocaleString("de-CH"))} <span data-t="gb">${esc(T("gb"))}</span>${cfg.sample?' · <span data-t="sample">'+esc(T("sample"))+'</span>':""}</small></div>`;
   const html=list.map(r=>`<div class="rv"><span class="gbadge">G Google</span><div class="st">${stars(r[0])}</div><p>“${esc(r[1])}”</p><span>${esc(r[2])}</span></div>`).join("");
   const el=$("rlist");el.innerHTML=html+html;
   cancelAnimationFrame(rAnim);let y=0,last=performance.now();
@@ -2605,14 +2571,20 @@ function buildCamps(){
   const box=$("cslides"),dots=$("dots");box.innerHTML="";dots.innerHTML="";
   (cfg.camps||[]).forEach(c=>{
     const [tag,title,desc,price,media,c1,c2]=c;const isImg=/^(https?:|data:)|\.(jpe?g|png|webp|gif)$/i.test(media||"");
-    const s=document.createElement("div");s.className="slide"+(isImg?" img":"");
+    const s=document.createElement("div");s.className="slide"+(isImg?" img":"");if(c[7])s.dataset.time=c[7];
     s.style.background=isImg?`url("${media}")`:`linear-gradient(145deg,${c1||"#333"},${c2||"#666"})`;
     s.innerHTML=`${!isImg&&media?`<div class="em">${esc(media)}</div>`:""}${tag?`<div class="tg tr">${esc(tag)}</div>`:""}<h2 class="tr">${esc(title)}</h2>${desc?`<p class="tr">${esc(desc)}</p>`:""}${price?`<div class="pr">${esc(price)}</div>`:""}`;
     box.appendChild(s);dots.appendChild(document.createElement("i"));
   });
   cIdx=0;clearInterval(cTimer);showCamp();cTimer=setInterval(showCamp,Math.max(3,+cfg.slideSec||8)*1000);
 }
-function showCamp(){const s=$("cslides").children,d=$("dots").children;if(!s.length)return;[...s].forEach((e,i)=>e.classList.toggle("on",i===cIdx%s.length));[...d].forEach((e,i)=>e.classList.toggle("on",i===cIdx%s.length));cIdx++}
+function zhHour(){return +new Date().toLocaleString("en-GB",{hour:"2-digit",hour12:false,timeZone:"Europe/Zurich"})%24}
+function slideActive(e){const t=e.dataset.time;if(!t)return true;const m=t.match(/^(\d{1,2})\s*-\s*(\d{1,2})$/);if(!m)return true;const h=zhHour(),a=+m[1],b=+m[2];return a<=b?(h>=a&&h<b):(h>=a||h<b)}
+function showCamp(){const s=[...$("cslides").children],d=[...$("dots").children];if(!s.length)return;
+  const act=s.map(slideActive);if(!act.some(Boolean))act.fill(true);
+  let k=0;while(!act[cIdx%s.length]&&k<s.length){cIdx++;k++}
+  const cur=cIdx%s.length;
+  s.forEach((e,i)=>e.classList.toggle("on",i===cur));d.forEach((e,i)=>{e.classList.toggle("on",i===cur);e.style.display=act[i]?"":"none"});cIdx++}
 
 /* QR */
 function buildQRs(){
@@ -2626,7 +2598,7 @@ function applyAll(){
   document.documentElement.style.setProperty("--accent",cfg.accent);
   document.documentElement.style.setProperty("--bg",cfg.bg);
   for(const k of ["panel","panel2","glow"])if(cfg[k])document.documentElement.style.setProperty("--"+k,cfg[k]);
-  $("bname").textContent=cfg.name;$("slogan").textContent=cfg.slogan;
+  $("bname").textContent=cfg.name;document.title=(cfg.name||"")+" · Masiroj TV";$("slogan").textContent=cfg.slogan;
   $("logo").innerHTML=cfg.logo?`<img src="${esc(cfg.logo)}">`:esc((cfg.name||"?").trim()[0]||"?");$("logo").classList.toggle("wide",!!cfg.logo);
   $("tickin").textContent=cfg.ticker;$("tick").style.display=cfg.ticker?"flex":"none";
   $("tickin").style.animationDuration=Math.max(20,(cfg.ticker||"").length/6)+"s";
@@ -2684,7 +2656,19 @@ setInterval(renderSBB,30000);
 
 /* ---------- weather (open-meteo.com) ---------- */
 let wxTimer=null;
-const WXI=c=>c===0?"☀️":c<=2?"🌤️":c===3?"☁️":c<=48?"🌫️":c<=57?"🌦️":c<=67?"🌧️":c<=77?"❄️":c<=82?"🌧️":c<=86?"🌨️":"⛈️";
+const SUN='<circle cx="24" cy="24" r="9" fill="#ffc83d"/><g stroke="#ffc83d" stroke-width="3" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/></g>';
+const CLOUD=(x=0,y=0,f="#dfe6ef")=>`<path transform="translate(${x} ${y})" d="M14 38h22a9 9 0 0 0 0-18 12 12 0 0 0-23 3 8 8 0 0 0 1 15z" fill="${f}"/>`;
+const DROPS='<g stroke="#5aa9ff" stroke-width="3" stroke-linecap="round"><path d="M17 41l-2 5M25 41l-2 5M33 41l-2 5"/></g>';
+const FLAKES='<g fill="#fff"><circle cx="16" cy="44" r="2.2"/><circle cx="25" cy="46" r="2.2"/><circle cx="34" cy="44" r="2.2"/></g>';
+const WXI=c=>{let g;
+  if(c===0)g=SUN;
+  else if(c<=2)g='<g transform="translate(-6 -6) scale(.8)">'+SUN+'</g>'+CLOUD(2,4);
+  else if(c===3)g=CLOUD(0,2);
+  else if(c<=48)g=CLOUD(0,-4,"#b9c2cc")+'<g stroke="#b9c2cc" stroke-width="3" stroke-linecap="round"><path d="M10 40h28M14 46h22"/></g>';
+  else if(c<=67||(c>=80&&c<=82))g=CLOUD(0,-6)+DROPS;
+  else if(c<=77||(c>=85&&c<=86))g=CLOUD(0,-6)+FLAKES;
+  else g=CLOUD(0,-6,"#9aa5b4")+'<path d="M26 34l-6 8h6l-4 7" stroke="#ffc83d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  return '<svg viewBox="0 0 48 48" width="52" height="52">'+g+'</svg>'};
 async function buildWx(){
   clearInterval(wxTimer);const el=$("wx");el.style.display="none";
   const w=cfg.weather;if(!w||!w.place||w.lat==null||w.lon==null)return;
