@@ -106,7 +106,7 @@ DEMOS.moebel={
 
 /* ================= AUTO ================= */
 DEMOS.auto={
- sector:"Auto",name:"Mittelland Auto AG",slogan:"Premium Fahrzeuge · Oltnerstrasse 24, Gretzenbach",logo:"",accent:"#4fb3ff",bg:"#06090d",panel:"#0f151c",panel2:"#151d27",glow:"#10243a",slideSec:7,
+ sector:"Auto",name:"Mittelland Auto AG",slogan:"Premium Fahrzeuge · Oltnerstrasse 24, Gretzenbach",logo:"",accent:"#4fb3ff",bg:"#06090d",panel:"#0f151c",panel2:"#151d27",glow:"#10243a",slideSec:7,photoCover:true,
  videos:["v/ma1.mp4","v/ma3.mp4","v/ma2.mp4"],
  rating:4.5,ratingCount:50,reviewsUrl:"",
  reviews:[
@@ -115,11 +115,11 @@ DEMOS.auto={
   [5,"Wir wurden herzlich empfangen und sehr gut beraten. Wir sind sehr zufrieden mit unserem Auto das wir beim Herr Palangetic gekauft haben. …","Ramaj N."]
  ],
  camps:[
-  ["Beispiel · Occasion","VW Golf 8 GTI","2022 · 28'000 km · Automat · ab MFK","CHF 34'900.–","🚗","#0f2741","#2f6fae"],
-  ["Beispiel · 4x4","Škoda Octavia Combi","2021 · 61'000 km · Allrad · Garantie","CHF 23'500.–","🚙","#13301f","#2e7d4f"],
-  ["Beispiel · Elektro","Tesla Model 3 Long Range","2023 · 19'000 km · Autopilot","CHF 36'800.–","⚡","#2b2b2b","#5a5a5a"],
-  ["Beispiel · Service","Reifenwechsel","Inkl. Einlagerung · Termin online","CHF 49.–","🛞","#3a1414","#a83232"],
-  ["Beispiel · Eintausch","Wir kaufen Ihr Auto","Gratis-Bewertung vor Ort, sofort Bargeld","","🔑","#2a2410","#a08a2c"]
+  ["Cabriolet","Ferrari 296","2024 · 4'500 km · Plug-in-Hybrid · 830 PS","CHF 319'900.–","img/ma_ferrari.jpg"],
+  ["SUV","BMW X6 M","2026 · 1'000 km · Benzin · 626 PS","CHF 162'900.–","img/ma_x6m.jpg"],
+  ["SUV","Mercedes-Benz G 63 AMG","2013 · 166'000 km · Allrad · 544 PS","CHF 54'900.–","img/ma_g63.jpg"],
+  ["Werkstatt","Service & Reparatur","Wartung, Reparatur und Vorbereitung auf die MFK","","🔧","#3a1414","#a83232"],
+  ["Finanzierung","Finanzierung möglich","Wir finden gemeinsam die passende Lösung","","💳","#0f2741","#2f6fae"]
  ],
  qrs:[["Bewerten Sie uns","https://www.google.com/maps/search/?api=1&query=Mittelland%20Auto%20AG%20Gretzenbach","rate"],["Alle Fahrzeuge","https://www.mittellandauto.ch"],["Anrufen","tel:+41622911133"],["Route","https://www.google.com/maps/dir/?api=1&destination=Oltnerstrasse%2024%2C%205014%20Gretzenbach"]],
  langs:["de","fr","it","en"],langSec:12,
@@ -128,13 +128,13 @@ DEMOS.auto={
  ticker:"Mittelland Auto AG  •  Oltnerstrasse 24, 5014 Gretzenbach  •  Tel. +41 62 291 11 33  •  mittellandauto.ch  •  Premium Fahrzeuge  •  Anfrage jederzeit willkommen",
  tr:{
   fr:{slogan:"Véhicules premium · Oltnerstrasse 24, Gretzenbach",ticker:"Mittelland Auto AG  •  Oltnerstrasse 24, 5014 Gretzenbach  •  Tél. +41 62 291 11 33  •  mittellandauto.ch  •  Véhicules premium",
-   camps:[["Exemple · Occasion","VW Golf 8 GTI","2022 · 28'000 km · automatique · expertisée"],["Exemple · 4x4","Škoda Octavia Combi","2021 · 61'000 km · 4x4 · garantie"],["Exemple · Électrique","Tesla Model 3 Long Range","2023 · 19'000 km · Autopilot"],["Exemple · Service","Changement de pneus","Stockage inclus · rendez-vous en ligne en 2 minutes"],["Exemple · Reprise","Nous achetons votre voiture","Estimation gratuite, paiement immédiat"]],
+   camps:[["Cabriolet","Ferrari 296","2024 · 4'500 km · hybride rechargeable · 830 ch"],["SUV","BMW X6 M","2026 · 1'000 km · essence · 626 ch"],["SUV","Mercedes-Benz G 63 AMG","2013 · 166'000 km · 4x4 · 544 ch"],["Atelier","Service & réparation","Entretien, réparation et préparation à l'expertise"],["Financement","Financement possible","Nous trouvons ensemble la bonne solution"]],
    qrs:["Évaluez-nous","Tous les véhicules","Appeler","Itinéraire"]},
   it:{slogan:"Veicoli premium · Oltnerstrasse 24, Gretzenbach",ticker:"Mittelland Auto AG  •  Oltnerstrasse 24, 5014 Gretzenbach  •  Tel. +41 62 291 11 33  •  mittellandauto.ch  •  Veicoli premium",
-   camps:[["Esempio · Occasione","VW Golf 8 GTI","2022 · 28'000 km · automatica · collaudata"],["Esempio · 4x4","Škoda Octavia Combi","2021 · 61'000 km · trazione integrale · garanzia"],["Esempio · Elettrica","Tesla Model 3 Long Range","2023 · 19'000 km · Autopilot"],["Esempio · Servizio","Cambio gomme","Deposito incluso · appuntamento online in 2 minuti"],["Esempio · Permuta","Compriamo la sua auto","Valutazione gratuita, pagamento immediato"]],
+   camps:[["Cabriolet","Ferrari 296","2024 · 4'500 km · ibrida plug-in · 830 CV"],["SUV","BMW X6 M","2026 · 1'000 km · benzina · 626 CV"],["SUV","Mercedes-Benz G 63 AMG","2013 · 166'000 km · 4x4 · 544 CV"],["Officina","Servizio & riparazione","Manutenzione, riparazione e preparazione al collaudo"],["Finanziamento","Finanziamento possibile","Troviamo insieme la soluzione giusta"]],
    qrs:["Valutateci","Tutti i veicoli","Chiama","Percorso"]},
   en:{slogan:"Premium vehicles · Oltnerstrasse 24, Gretzenbach",ticker:"Mittelland Auto AG  •  Oltnerstrasse 24, 5014 Gretzenbach  •  Phone +41 62 291 11 33  •  mittellandauto.ch  •  Premium vehicles",
-   camps:[["Example · Used car","VW Golf 8 GTI","2022 · 28,000 km · automatic · inspected"],["Example · 4x4","Škoda Octavia Combi","2021 · 61,000 km · AWD · warranty"],["Example · Electric","Tesla Model 3 Long Range","2023 · 19,000 km · Autopilot"],["Example · Service","Tyre change","Storage included · book online in 2 minutes"],["Example · Trade-in","We buy your car","Free valuation, instant payment"]],
+   camps:[["Convertible","Ferrari 296","2024 · 4,500 km · plug-in hybrid · 830 hp"],["SUV","BMW X6 M","2026 · 1,000 km · petrol · 626 hp"],["SUV","Mercedes-Benz G 63 AMG","2013 · 166,000 km · AWD · 544 hp"],["Workshop","Service & repair","Maintenance, repair and inspection prep"],["Financing","Financing available","We find the right solution together"]],
    qrs:["Rate us","All vehicles","Call us","Directions"]}
  }
 };
