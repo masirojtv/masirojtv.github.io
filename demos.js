@@ -40,7 +40,7 @@ DEMOS.mrgastro={
 
 /* ================= RESTAURANT ================= */
 DEMOS.restaurant={
- sector:"Restaurant",name:"La Trattoria",slogan:"Cucina italiana · Olten",logo:"",accent:"#e2a64b",bg:"#0d0907",panel:"#1a120d",panel2:"#231811",glow:"#3a2414",radio:"srf3",slideSec:7,sample:true,
+ sector:"Restaurant",name:"La Trattoria",slogan:"Cucina italiana · Olten",logo:"",accent:"#e2a64b",bg:"#0d0907",panel:"#1a120d",panel2:"#231811",glow:"#3a2414",radio:"rsp",slideSec:7,sample:true,
  videos:["v/mrg5.mp4","v/mrg4.mp4","v/mrg3.mp4","v/mrg6.mp4"],
  rating:4.7,ratingCount:312,reviewsUrl:"",
  reviews:[
