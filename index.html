@@ -43,8 +43,8 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Se
 #rsum b{font-size:48px}
 #rsum .st{color:var(--accent);font-size:26px;letter-spacing:2px}
 #rsum small{display:block;color:var(--muted);font-size:15px}
-#rwrap{position:absolute;top:150px;bottom:20px;left:0;right:0;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
-#rlist{position:absolute;left:32px;right:32px;top:0}
+#rwrap{position:absolute;top:150px;bottom:20px;left:0;right:0;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+#rlist{position:absolute;left:32px;right:32px;top:0;will-change:transform}
 .rv{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.06)}
 .rv .st{color:var(--accent);font-size:20px;letter-spacing:3px}
 .rv p{font-size:22px;line-height:1.45;margin:8px 0 10px}
@@ -2578,15 +2578,13 @@ async function buildReviews(){
   $("rsum").innerHTML=`<b>${esc(Number(rating).toFixed(1))}</b><div><div class="st">${stars(rating)}</div><small>${esc(Number(count).toLocaleString("de-CH"))} <span data-t="gb">${esc(T("gb"))}</span>${cfg.sample?' · <span data-t="sample">'+esc(T("sample"))+'</span>':""}</small></div>`;
   const html=list.map(r=>`<div class="rv"><span class="gbadge">G Google</span><div class="st">${stars(r[0])}</div><p>“${esc(r[1])}”</p><span>${esc(r[2])}</span></div>`).join("");
   const el=$("rlist");cancelAnimationFrame(rAnim);el.style.transform="";el.innerHTML=html;
-  /* passt alles hinein: stehen lassen. Sonst: jede Bewertung oben anhalten (7 s), dann weich zur nächsten gleiten */
+  /* passt alles hinein: stehen lassen. Sonst: fliessend scrollen */
   if(el.scrollHeight<=$("rwrap").clientHeight-20){el.style.paddingTop="24px";return}
   el.style.paddingTop="";el.innerHTML=html+html;
-  const items=[...el.children],n=list.length;let i=0,y=0,from=0,to=0,t0=performance.now(),moving=false;
-  const step=t=>{
-    if(!moving&&t-t0>7000){moving=true;t0=t;from=y;i++;to=items[i].offsetTop}
-    if(moving){const k=Math.min(1,(t-t0)/1200),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;y=from+(to-from)*e;
-      if(k>=1){moving=false;t0=t;if(i>=n){i=0;y=0}}}
-    el.style.transform=`translateY(${-y+18}px)`;rAnim=requestAnimationFrame(step)};
+  /* fliessend und gleichmässig nach oben, nahtlose Schleife */
+  let y=0,last=performance.now();
+  const step=t=>{const h=el.scrollHeight/2,dt=Math.min(100,t-last);last=t;y+=dt*(+cfg.revSpeed||28)/1000;if(h&&y>=h)y-=h;
+    el.style.transform=`translate3d(0,${-y}px,0)`;rAnim=requestAnimationFrame(step)};
   rAnim=requestAnimationFrame(step);
 }
 
