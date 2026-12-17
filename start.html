@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masiroj TV · Einrichtung</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;background:#0e1116;color:#e8ecf1;font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center}
+h1{font-size:4vw;margin:0 0 .3em}h1 b{color:#e0a96d}p{color:#9aa6b2;font-size:1.7vw;margin:0 0 2.5vw}
+#list{display:grid;grid-template-columns:repeat(3,26vw);gap:1.6vw}
+button{font:inherit;font-size:1.9vw;font-weight:700;padding:2vw 1vw;border-radius:1.2vw;border:3px solid #2a313b;background:#161b22;color:#e8ecf1;cursor:pointer;outline:none}
+button:focus,button:hover{border-color:#e0a96d;background:#2a2218;transform:scale(1.04)}
+small{position:fixed;bottom:2vw;color:#5d6873;font-size:1.2vw}
+</style></head><body>
+<h1>Masiroj <b>TV</b></h1>
+<p id="msg">Welcher Kunde ist dieser Bildschirm? Mit der Fernbedienung wählen und OK drücken.</p>
+<div id="list"></div>
+<small>Später ändern: auf der Fernbedienung 5× schnell «Zurück» drücken.</small>
+<script>
+const K="mtv.kid",qs=new URLSearchParams(location.search);
+if(qs.get("reset"))localStorage.removeItem(K);
+const saved=localStorage.getItem(K);
+if(saved&&!qs.get("reset"))location.replace("./?k="+encodeURIComponent(saved));
+else fetch("kunden/liste.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(list=>{
+  const box=document.getElementById("list");
+  list.forEach(c=>{const b=document.createElement("button");b.textContent=c.name;
+    b.onclick=()=>{localStorage.setItem(K,c.id);location.replace("./?k="+encodeURIComponent(c.id))};box.appendChild(b)});
+  const bs=[...box.children];if(bs[0])bs[0].focus();
+  /* Fernbedienung: Pfeiltasten springen zwischen den Knöpfen (3 pro Zeile) */
+  addEventListener("keydown",e=>{const i=bs.indexOf(document.activeElement);if(i<0){bs[0]&&bs[0].focus();return}
+    const m={ArrowRight:1,ArrowLeft:-1,ArrowDown:3,ArrowUp:-3}[e.key];if(m){e.preventDefault();const j=Math.max(0,Math.min(bs.length-1,i+m));bs[j].focus()}});
+}).catch(()=>{document.getElementById("msg").textContent="Keine Internetverbindung – bitte WLAN prüfen. Neuer Versuch in 15 s …";setTimeout(()=>location.reload(),15000)});
+</script></body></html>
